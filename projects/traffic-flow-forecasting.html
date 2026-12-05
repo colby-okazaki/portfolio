@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Flow Forecasting Platform · Colby Okazaki</title>
+<meta name="description" content="Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://colby-okazaki.github.io/portfolio/projects/traffic-flow-forecasting.html">
+<meta property="og:title" content="Traffic Flow Forecasting Platform · Colby Okazaki">
+<meta property="og:description" content="Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.">
+<meta property="og:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Jersey+25&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css?v=2">
+<style>:root { --accent: #7b4fd6; }</style>
+</head>
+<body>
+  <nav class="top">
+    <a class="back" href="../#projects">← All projects</a>
+    <span class="crumb">Project 02 / 04</span>
+  </nav>
+
+  <main class="page">
+    <header class="card head">
+      <p class="kicker">02 · in progress</p>
+      <h1>Traffic Flow Forecasting Platform</h1>
+      <p class="sub">Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.</p>
+      <div class="actions"><a class="btn" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">Code →</a><span class="note">Still being built. It runs locally on generated rush-hour data for five Los Angeles freeway sensors.</span></div>
+    </header>
+
+    <dl class="card figures">
+      <div><dt>15 / 30 / 60</dt><dd>minute forecast horizons</dd></div>
+      <div><dt>4</dt><dd>services: ingest, model, API, dashboard</dd></div>
+      <div><dt>MAE · RMSE · MAPE</dt><dd>error metrics on the dashboard</dd></div>
+    </dl>
+
+    <section class="card">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Collects readings.</strong> Flow, speed and lane occupancy from road sensors, stored in PostgreSQL.</li>
+        <li><strong>Forecasts each sensor.</strong> Pick a sensor on the map and generate a forecast for the next 15, 30 and 60 minutes.</li>
+        <li><strong>Shows the error.</strong> A dashboard charts actual against predicted flow, with MAE, RMSE and MAPE, so it&#x27;s clear how far off the model is.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How it&#x27;s built</h2>
+      <ul>
+        <li><strong>Separate services.</strong> An Express and TypeScript API orchestrates a FastAPI model service, a Python ingestion pipeline and a React dashboard, so each part can be developed, tested and scaled on its own.</li>
+        <li><strong>Traceable predictions.</strong> Every prediction is saved with the model version that produced it. Recent predictions are cached in Redis, and the cache is cleared whenever a new forecast is written.</li>
+        <li><strong>Careful ingestion.</strong> Pluggable data sources, rule-based validation that records why each rejected row was rejected, idempotent bulk loading with PostgreSQL COPY, and an audit log for every run.</li>
+        <li><strong>Honest evaluation.</strong> Walk-forward backtesting means every forecast only uses data from before its cutoff, so the scores have no look-ahead leakage.</li>
+        <li><strong>Pluggable models.</strong> A model registry with a common forecaster interface, starting from a seasonal baseline (same weekday and time of day).</li>
+        <li><strong>Tested in CI.</strong> GitHub Actions runs the API, model and ingestion test suites, type-checks and builds the dashboard, and builds every Docker image on each push.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Stack</h2>
+      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>Leaflet</li><li>Recharts</li><li>Vitest</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="card" href="cloud-image-processing-pipeline.html"><span class="dir">← Previous</span><span class="name">Cloud Image Processing Pipeline</span></a>
+      <a class="card next" href="fault-tolerant-job-queue.html"><span class="dir">Next →</span><span class="name">Fault-Tolerant Job Queue</span></a>
+    </nav>
+  </main>
+</body>
+</html>

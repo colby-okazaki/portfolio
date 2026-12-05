@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Image Processing Pipeline · Colby Okazaki</title>
+<meta name="description" content="Upload up to 500 images at once and a pool of OpenCV workers resizes them in parallel, on AWS S3 and SQS. Workers can crash at any point without losing or duplicating a result.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://colby-okazaki.github.io/portfolio/projects/cloud-image-processing-pipeline.html">
+<meta property="og:title" content="Cloud Image Processing Pipeline · Colby Okazaki">
+<meta property="og:description" content="Upload up to 500 images at once and a pool of OpenCV workers resizes them in parallel, on AWS S3 and SQS. Workers can crash at any point without losing or duplicating a result.">
+<meta property="og:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Jersey+25&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css?v=2">
+<style>:root { --accent: #e5484d; }</style>
+</head>
+<body>
+  <nav class="top">
+    <a class="back" href="../#projects">← All projects</a>
+    <span class="crumb">Project 01 / 04</span>
+  </nav>
+
+  <main class="page">
+    <header class="card head">
+      <p class="kicker">01</p>
+      <h1>Cloud Image Processing Pipeline</h1>
+      <p class="sub">Upload up to 500 images at once and a pool of OpenCV workers resizes them in parallel, on AWS S3 and SQS. Workers can crash at any point without losing or duplicating a result.</p>
+      <div class="actions"><a class="btn" href="https://github.com/colby-okazaki/cloud-image-processing-pipeline" target="_blank" rel="noopener">Code →</a><span class="note">Runs end to end locally, with S3 and SQS emulated by LocalStack. The AWS deployment is scripted but hasn&#x27;t been run on a live account yet.</span></div>
+    </header>
+
+    <dl class="card figures">
+      <div><dt>3,268</dt><dd>images a minute with 4 workers, 2.4× one worker</dd></div>
+      <div><dt>205</dt><dd>worker crashes in chaos tests</dd></div>
+      <div><dt>0</dt><dd>results lost or duplicated</dd></div>
+    </dl>
+
+    <section class="card">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Upload in bulk.</strong> Drag in up to 500 JPEG, PNG or WebP images and set a target size. Files go straight to S3, six at a time, with a progress bar for each.</li>
+        <li><strong>Watch it work.</strong> The batch page shows live progress, counts per status, and every job with its attempts and any error. It has its own link, so it can be refreshed or shared.</li>
+        <li><strong>Get the results.</strong> A gallery fills in as images finish, with a download link for each one.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How it&#x27;s built</h2>
+      <ul>
+        <li><strong>Images skip the API.</strong> The API hands out presigned S3 upload URLs with each file&#x27;s type and size signed in, so image bytes never pass through FastAPI and S3 rejects anything over 25 MB.</li>
+        <li><strong>One job per image.</strong> Confirming a batch records its jobs in PostgreSQL and puts one message per image on an SQS queue. Workers hold no state, so scaling up means starting more of them.</li>
+        <li><strong>Crash-safe by order.</strong> For every job a worker writes the result to S3, then updates PostgreSQL, then deletes the SQS message. A crash at any step leaves the message to be redelivered, and each job&#x27;s result key is fixed up front, so a retry overwrites instead of duplicating.</li>
+        <li><strong>Retries and a backstop.</strong> A job gets 3 attempts, counted in PostgreSQL, with exponential backoff for temporary errors. Workers sweep the dead-letter queue every 30 seconds so every batch finishes.</li>
+        <li><strong>Chaos-tested.</strong> Two 500-image runs while a random worker was killed every few seconds, plus deliberate crashes in the riskiest window. 205 crashes, 0 results lost or duplicated, and every result matched a crash-free run byte for byte. The first version of the test found two bugs, both fixed.</li>
+        <li><strong>Scripted AWS deploy.</strong> One script creates and removes the EC2 instance, S3 buckets, SQS queues and a least-privilege IAM role, with no stored access keys. GitHub Actions tests the full stack against LocalStack on every pull request.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Stack</h2>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>OpenCV</li><li>React</li><li>Vite</li><li>AWS S3</li><li>AWS SQS</li><li>AWS EC2</li><li>IAM</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>LocalStack</li><li>GitHub Actions</li></ul>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="card" href="collaborative-whiteboard.html"><span class="dir">← Previous</span><span class="name">Collaborative Whiteboard</span></a>
+      <a class="card next" href="traffic-flow-forecasting.html"><span class="dir">Next →</span><span class="name">Traffic Flow Forecasting Platform</span></a>
+    </nav>
+  </main>
+</body>
+</html>

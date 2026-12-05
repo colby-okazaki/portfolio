@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault-Tolerant Job Queue · Colby Okazaki</title>
+<meta name="description" content="A background job system that keeps going when workers crash. Jobs are retried with backoff, failures land in a dead-letter queue you can replay, and no job is lost or run twice.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://colby-okazaki.github.io/portfolio/projects/fault-tolerant-job-queue.html">
+<meta property="og:title" content="Fault-Tolerant Job Queue · Colby Okazaki">
+<meta property="og:description" content="A background job system that keeps going when workers crash. Jobs are retried with backoff, failures land in a dead-letter queue you can replay, and no job is lost or run twice.">
+<meta property="og:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Jersey+25&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css?v=2">
+<style>:root { --accent: #d4630c; }</style>
+</head>
+<body>
+  <nav class="top">
+    <a class="back" href="../#projects">← All projects</a>
+    <span class="crumb">Project 03 / 04</span>
+  </nav>
+
+  <main class="page">
+    <header class="card head">
+      <p class="kicker">03</p>
+      <h1>Fault-Tolerant Job Queue</h1>
+      <p class="sub">A background job system that keeps going when workers crash. Jobs are retried with backoff, failures land in a dead-letter queue you can replay, and no job is lost or run twice.</p>
+      <div class="actions"><a class="btn" href="https://github.com/colby-okazaki/fault-tolerant-job-queue" target="_blank" rel="noopener">Code →</a></div>
+    </header>
+
+    <dl class="card figures">
+      <div><dt>2,000</dt><dd>jobs in the chaos test</dd></div>
+      <div><dt>10</dt><dd>workers killed mid-run</dd></div>
+      <div><dt>22</dt><dd>duplicate deliveries caught and skipped</dd></div>
+      <div><dt>0</dt><dd>jobs lost or completed twice</dd></div>
+    </dl>
+
+    <section class="card">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Queue a job.</strong> POST a job to the API, now or on a delay. A webhook job type works as a scheduled notification service.</li>
+        <li><strong>Follow it.</strong> Every job has a full history in PostgreSQL: which worker ran each attempt and what went wrong.</li>
+        <li><strong>Fix and replay.</strong> Jobs that run out of attempts go to a dead-letter queue with their last error, and can be replayed once the problem is fixed.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How it&#x27;s built</h2>
+      <ul>
+        <li><strong>Redis Streams.</strong> Workers read through a consumer group, which keeps each message until it&#x27;s acknowledged. If a worker dies mid-job, a healthy worker reclaims the message.</li>
+        <li><strong>Retries with jitter.</strong> Failed jobs wait 1s, 2s, 4s and so on, with random jitter so a burst of failures doesn&#x27;t retry all at once. Scheduling and promotion run in Lua scripts on Redis&#x27;s clock, so drifting worker clocks can&#x27;t stall retries.</li>
+        <li><strong>Idempotent processing.</strong> Completion markers, execution leases and a second check after taking the lease mean a job delivered twice still runs once.</li>
+        <li><strong>Heartbeats.</strong> A slow job on a live worker is never reclaimed. The chaos test found a bug where one worker crash caused healthy jobs to be discarded (5 per run); heartbeats brought that to 0.</li>
+        <li><strong>Rate limiting.</strong> A per-client token bucket in Redis, shared across API instances. A client flooding the API got 99% of its requests rejected while four normal clients got every request through.</li>
+        <li><strong>Tested against real services.</strong> Integration tests run on real Redis and PostgreSQL, including skewed clocks, crashes before acknowledgement and racing API instances. CI runs them on every push.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Stack</h2>
+      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Redis Streams</li><li>Lua</li><li>PostgreSQL</li><li>Docker Compose</li><li>Vitest</li><li>GitHub Actions</li></ul>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="card" href="traffic-flow-forecasting.html"><span class="dir">← Previous</span><span class="name">Traffic Flow Forecasting Platform</span></a>
+      <a class="card next" href="collaborative-whiteboard.html"><span class="dir">Next →</span><span class="name">Collaborative Whiteboard</span></a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -120,7 +120,12 @@
   .links .note { font-size: 13px; color: var(--soft); }
 
   /* Experience: one card per role */
-  .job .org { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  .company { display: flex; align-items: center; gap: 14px; }
+  .company .logo { flex: none; width: 56px; height: 56px; padding: 7px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 rgba(29,35,48,0.32); }
+  .company-text { flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .company-name { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
+  .company-name:hover { text-decoration: underline; }
+  .company .when { margin-left: auto; }
   .job ul { margin-top: 10px; padding-left: 1.15em; }
   .job li { font-size: 15.5px; line-height: 1.6; }
   .job li + li { margin-top: 6px; }
@@ -207,7 +212,13 @@
     </div>
 
     <article class="card row job">
-      <div class="row-top"><span class="org">Blueprint · Santa Cruz, CA</span><span class="when">Oct 2026 – now</span></div>
+      <div class="company">
+        <img class="logo" src="images/blueprint-logo.png" width="56" height="56" alt="Blueprint logo">
+        <div class="company-text">
+          <a class="company-name" href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a>
+        </div>
+        <span class="when">Oct 2026 – now</span>
+      </div>
       <h3>Software Developer</h3>
       <p>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures that serves 1,000+ active users.</p>
       <ul>
@@ -222,24 +233,42 @@
   <main class="section" id="projects">
     <div class="card head">
       <h2>Projects</h2>
-      <p class="sub">Selected work, newest first.</p>
+      <p class="sub">Selected work.</p>
     </div>
 
     <ol class="rows">
       <li class="card row">
         <div class="row-top"><span class="num">01</span></div>
-        <h3><a href="projects/group-restaurant-matcher.html">Group Restaurant Matcher</a></h3>
-        <p>Friends join a group with a 4-digit code, swipe yes or no on nearby restaurants, and get a match when everyone agrees. I built the back end and co-designed the REST API with the front-end developer. Phones that drop off catch up when they reconnect, and swipes are safe to retry. Load tested with 1,200 live connections across 200 groups: zero failures and a 14.7ms p95 from the final swipe to the match reaching the host's phone.</p>
-        <p class="stack">TypeScript / Node.js / Express / Socket.io / REST APIs</p>
+        <h3><a href="projects/cloud-image-processing-pipeline.html">Cloud Image Processing Pipeline</a></h3>
+        <p>Upload up to 500 images at once and a pool of OpenCV workers resizes them in parallel. The browser sends images straight to S3 with presigned URLs, so the bytes never pass through the FastAPI service, and each image becomes a job on an SQS queue. Four workers process a 685 MB batch of camera photos at 3,268 images a minute, 2.4× one worker. In chaos tests with 205 worker crashes, no result was lost or duplicated.</p>
+        <p class="stack">Python / FastAPI / React / AWS S3, SQS, EC2 / PostgreSQL / Redis / OpenCV / Docker</p>
         <div class="links">
-          <a class="link" href="projects/group-restaurant-matcher.html">Details →</a>
-          <a class="link" href="https://crave-app-ykml.onrender.com" target="_blank" rel="noopener">Live demo →</a>
-          <a class="link" href="https://github.com/colby-okazaki/crave" target="_blank" rel="noopener">Code →</a>
-          <span class="note">Free hosting, so the first visit can take a minute</span>
+          <a class="link" href="projects/cloud-image-processing-pipeline.html">Details →</a>
+          <a class="link" href="https://github.com/colby-okazaki/cloud-image-processing-pipeline" target="_blank" rel="noopener">Code →</a>
         </div>
       </li>
       <li class="card row">
-        <div class="row-top"><span class="num">02</span></div>
+        <div class="row-top"><span class="num">02</span><span class="when">In progress</span></div>
+        <h3><a href="projects/traffic-flow-forecasting.html">Traffic Flow Forecasting Platform</a></h3>
+        <p>Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor. An Express and TypeScript API asks a FastAPI model service for predictions, saves each one with the model version that made it, and caches results in Redis. Models are scored with walk-forward backtesting, so no forecast sees the future, and a React dashboard maps every sensor and charts actual against predicted flow.</p>
+        <p class="stack">TypeScript / Express / Python / FastAPI / PostgreSQL / Redis / React / Leaflet / Docker</p>
+        <div class="links">
+          <a class="link" href="projects/traffic-flow-forecasting.html">Details →</a>
+          <a class="link" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </li>
+      <li class="card row">
+        <div class="row-top"><span class="num">03</span></div>
+        <h3><a href="projects/fault-tolerant-job-queue.html">Fault-Tolerant Job Queue</a></h3>
+        <p>A background job system that keeps going when workers crash. An Express API queues jobs in Redis Streams for a pool of workers, with retries and exponential backoff, a dead-letter queue you can replay, per-client rate limiting, and full job history in PostgreSQL. In a chaos test of 2,000 jobs, 10 workers were killed mid-run: 22 duplicate deliveries were caught and skipped, and no job was lost or run twice.</p>
+        <p class="stack">TypeScript / Node.js / Express / Redis Streams / PostgreSQL / Docker</p>
+        <div class="links">
+          <a class="link" href="projects/fault-tolerant-job-queue.html">Details →</a>
+          <a class="link" href="https://github.com/colby-okazaki/fault-tolerant-job-queue" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </li>
+      <li class="card row">
+        <div class="row-top"><span class="num">04</span></div>
         <h3><a href="projects/collaborative-whiteboard.html">Collaborative Whiteboard</a></h3>
         <p>Draw with other people on one canvas, live, in room-based boards with pens, shapes and sticky notes. Conflicting note edits are settled with expiring locks and version checks. Boards are saved to PostgreSQL, and a GitHub Actions pipeline runs 347 Jest tests against a real database before each deploy to Render, where sync takes about 45ms over the internet.</p>
         <p class="stack">React / Konva.js / Socket.io / Node.js / Express / PostgreSQL / Redis / Docker / Jest / CI/CD</p>
@@ -251,35 +280,6 @@
         </div>
         <a class="row-shot" href="https://collab-whiteboard-vhsh.onrender.com" target="_blank" rel="noopener" aria-label="Open the live demo">
           <img src="images/whiteboard.jpg?v=2" width="1100" height="461" loading="lazy" alt="A hand-drawn sketch on the live whiteboard: a smiling stick figure waving, standing on green grass under an orange sun">
-        </a>
-      </li>
-      <li class="card row">
-        <div class="row-top"><span class="num">03</span></div>
-        <h3><a href="projects/sports-stats-query-engine.html">Sports Stats Query Engine</a></h3>
-        <p>Ask a sports question in plain English and get a one-sentence answer with the stats behind it, across 7 leagues. A rule-based parser pulls out the league, player or team, stat and season, and ESPN's public APIs supply the data. It answers all 52 benchmark questions, and server-side caching of ESPN data cut response time by up to 88%. It also has live scores, a page for each league, and a Gamecast and box score for every game.</p>
-        <p class="stack">TypeScript / Next.js / React / REST APIs / NDJSON streaming</p>
-        <div class="links">
-          <a class="link" href="projects/sports-stats-query-engine.html">Details →</a>
-          <a class="link" href="https://statbot-dun.vercel.app" target="_blank" rel="noopener">Live demo →</a>
-          <a class="link" href="https://github.com/colby-okazaki/sports-stats-query-engine" target="_blank" rel="noopener">Code →</a>
-        </div>
-        <a class="row-shot" href="https://statbot-dun.vercel.app" target="_blank" rel="noopener" aria-label="Open the live demo">
-          <img src="images/statbot.jpg" width="800" height="499" loading="lazy" alt="StatBot answering the question 'SGA last 5 games' with a one-sentence summary above a game log table">
-        </a>
-      </li>
-      <li class="card row">
-        <div class="row-top"><span class="num">04</span></div>
-        <h3><a href="projects/movie-ticket-booking.html">Movie Ticket Booking</a></h3>
-        <p>Browse showtimes, pick seats and manage tickets, with a separate admin portal for occupancy and revenue. Booking runs in a database transaction, so two people can't take the same seat. A daily job pulls what's actually playing in US theaters from TMDB and adds showtimes without touching anyone's bookings.</p>
-        <p class="stack">TypeScript / Node.js / Express / Prisma / PostgreSQL / React / JWT</p>
-        <div class="links">
-          <a class="link" href="projects/movie-ticket-booking.html">Details →</a>
-          <a class="link" href="https://movie-reservation-app-black.vercel.app" target="_blank" rel="noopener">Live demo →</a>
-          <a class="link" href="https://github.com/colby-okazaki/movie-ticket-booking" target="_blank" rel="noopener">Code →</a>
-          <span class="note">Admin login in the README</span>
-        </div>
-        <a class="row-shot" href="https://movie-reservation-app-black.vercel.app" target="_blank" rel="noopener" aria-label="Open the live demo">
-          <img src="images/marquee.jpg?v=4" width="1100" height="700" loading="lazy" alt="The Marquee showtimes page: a list of movies now playing, each with its poster, genres and showtime buttons showing price and seats left">
         </a>
       </li>
     </ol>
