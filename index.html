@@ -4,405 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colby Okazaki</title>
-<meta name="description" content="CS student at UC Santa Cruz and software engineer building full-stack, real-time web apps with TypeScript, React, and Node.">
-<!-- Link preview shown when the site is shared (iMessage, LinkedIn, Discord, Slack, X) -->
+<meta name="description" content="Colby Okazaki: CS student at UC Santa Cruz and software developer at Blueprint, building back-end systems, data pipelines and real-time apps.">
+<!-- Link preview shown when the site is shared -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://colby-okazaki.github.io/portfolio/">
 <meta property="og:title" content="Colby Okazaki">
-<meta property="og:description" content="CS student at UC Santa Cruz and software engineer building full-stack, real-time web apps with TypeScript, React, and Node.">
+<meta property="og:description" content="Colby Okazaki: CS student at UC Santa Cruz and software developer at Blueprint, building back-end systems, data pipelines and real-time apps.">
 <meta property="og:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="546">
-<meta property="og:image:alt" content="The portfolio's home screen: a card reading Colby Okazaki beside a voxel car at the START sign of a board-game road">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colby Okazaki written as a signature on a dark background">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
+<meta name="theme-color" content="#0b0c0e">
+<!-- Hide the page until the signature has drawn; without JavaScript it shows straight away -->
+<script>document.documentElement.classList.add("drawing"); setTimeout(() => document.documentElement.classList.remove("drawing"), 4000);   // safety net if the intro never finishes</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Jersey+25&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Allura&display=swap" rel="stylesheet">
 <style>
+  /* Dark theme: near-black, soft white text, one muted accent */
   :root {
-    --ink: #1d2330;
-    --soft: #485166;
-    --paper: #fffdf4;
-    --line: rgba(29,35,48,0.14);
-    --link: #1f55b5;
-    --yellow: #ffd23f; --orange: #ff9f1c; --green: #2fa85a; --red: #e5484d; --blue: #2f6fe0; --purple: #7b4fd6;
-    --pixel: "Jersey 25", "JetBrains Mono", monospace;   /* pixel display face with open, readable letters */
-    --mono: "JetBrains Mono", ui-monospace, monospace;
+    color-scheme: dark;
+    --bg: #0b0c0e; --panel: #111215; --panel-2: #16171b;
+    --ink: #ededee; --soft: #8a8f98; --faint: #767b84; --line: #1f2126; --line-2: #2a2d33;
+    --accent: #a5b4fc; --accent-dim: rgba(165,180,252,.12);
+    --mono: "Geist Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; overscroll-behavior-y: none; }   /* no bounce or pull-to-refresh: the ends of the page wrap round */
-  body {
-    font-family: Inter, system-ui, sans-serif;
-    color: var(--ink);
-    /* a flat game board, shown until the 3D one loads (and if WebGL isn't available) */
-    background: repeating-conic-gradient(#7fd16b 0 25%, #74c760 0 50%) 0 0 / 72px 72px;
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.65 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* Film grain over everything, very faint */
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ---------- Title slide ---------- */
+  .hero { min-height: 100vh; min-height: 100svh; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+  /* a soft glow behind the name, over the constellation canvas */
+  .hero::after { content: ""; position: absolute; left: 50%; top: 50%; width: min(900px, 120vw); height: 420px; transform: translate(-50%, -50%); z-index: -1;
+    background: radial-gradient(closest-side, rgba(165,180,252,.13), transparent); filter: blur(10px); }
+  .sig { display: block; height: clamp(84px, 17vw, 180px); max-width: 100%; }
+  .sig svg { height: 100%; width: auto; max-width: 100%; overflow: visible; display: block; margin: 0 auto; }
+  .sig text { fill: var(--ink); }
+  .tagline { margin-top: 22px; font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); display: flex; align-items: center; gap: 14px; }
+  .tagline i { width: 28px; height: 1px; background: var(--line-2); }
+
+  /* ---------- Sections ---------- */
+  main { max-width: 680px; margin: 0 auto; padding: 40px 24px 0; }
+  section { margin-top: 96px; }
+  section:first-child { margin-top: 0; }
+  .label { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .label span { color: var(--accent); }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .intro { font-size: clamp(20px, 3.2vw, 24px); font-weight: 300; line-height: 1.55; letter-spacing: -.01em; color: var(--soft); }
+  .intro strong { font-weight: 400; color: var(--ink); }
+  .links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid var(--line-2); border-radius: 9px; font-size: 14px; color: var(--ink); background: var(--panel); transition: border-color .15s, background .15s, color .15s; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn .arr { font-family: var(--mono); font-size: 12px; transition: transform .15s; }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+
+  /* Cards: a soft spotlight follows the pointer (set by --x / --y) */
+  .card { position: relative; display: block; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; transition: border-color .2s, transform .2s; }
+  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 0%), rgba(165,180,252,.09), transparent 60%); }
+  .card:hover { border-color: var(--line-2); }
+  .card:hover::before { opacity: 1; }
+  .card + .card { margin-top: 12px; }
+
+  .job { display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
+  .logo { width: 48px; height: 48px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+  .logo img { width: 34px; height: 34px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .job h3, .proj h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+  .job .org { font-size: 14px; color: var(--soft); margin-top: 1px; }
+  .job .org a { border-bottom: 1px solid var(--line-2); } .job .org a:hover { color: var(--accent); border-color: var(--accent); }
+  .when { font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
+  .job .points { margin-top: 12px; list-style: none; display: grid; gap: 7px; }
+  .points li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--soft); }
+  .points li::before { content: "→"; position: absolute; left: 0; font: 12px/1.9 var(--mono); color: var(--faint); }
+
+  .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { list-style: none; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 6px; font: 11.5px var(--mono); color: var(--soft); background: var(--panel-2); }
+
+  .proj .num { font: 12px var(--mono); color: var(--faint); }
+  .proj h3 { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+  .proj h3 .arr { font: 13px var(--mono); color: var(--faint); transition: transform .2s, color .2s; }
+  .proj:hover h3 .arr { transform: translate(3px, -3px); color: var(--accent); }
+  .proj p { margin-top: 6px; font-size: 14.5px; color: var(--soft); }
+  .stat { font: 500 12px var(--mono); color: var(--accent); padding: 3px 9px; border-radius: 6px; background: var(--accent-dim); white-space: nowrap; }
+  .stat.wip { color: #fbbf24; background: rgba(251,191,36,.1); }
+
+  /* ---------- Footer ---------- */
+  footer { max-width: 680px; margin: 120px auto 0; padding: 0 24px 40px; }
+  .cta { padding: 44px 0 52px; border-top: 1px solid var(--line); text-align: center; }
+  .cta p { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .cta a { display: inline-block; margin-top: 14px; font: 400 clamp(34px, 7vw, 54px)/1.1 Allura, cursive; color: var(--ink); transition: color .2s; }
+  .cta a:hover { color: var(--accent); }
+  .base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--faint); }
+  .base nav { display: flex; gap: 18px; }
+  .base a:hover { color: var(--ink); }
+
+  /* ---------- Intro animation: each letter's outline is traced, then filled in ---------- */
+  .drawing .sig text tspan { fill: transparent; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 260; stroke-dashoffset: 260;
+    animation: draw var(--d) ease-in-out forwards, ink .35s ease forwards; animation-delay: var(--t), calc(var(--t) + var(--d) - .1s); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes ink { to { fill: var(--ink); stroke-width: 0; } }
+  .fade { transition: opacity .7s ease, transform .7s ease; }
+  .drawing .fade { opacity: 0; transform: translateY(8px); }
+  .hero::after { transition: opacity 1.2s ease; }
+  .drawing .hero::after { opacity: 0; }
+
+  /* Constellation canvas (constellation.js), fading out toward the edges */
+  #bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; transition: opacity 1.2s ease;
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); }
+  .drawing #bg { opacity: 0; }
+
+  @media (max-width: 560px) {
+    .card { padding: 18px; }
+    .job { grid-template-columns: 1fr; gap: 14px; }
+    .row { flex-wrap: wrap; row-gap: 4px; }
+    .tagline { font-size: 11px; letter-spacing: .12em; white-space: nowrap; } .tagline i { display: none; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-  /* The 3D board world (world.js) fills the screen behind everything and stays put while the page scrolls */
-  #world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity .6s ease; }
-  body.world-ready #world { opacity: 1; }
-  @keyframes fadein { from { opacity: 0; } }
-  body.resumed #world { animation: fadein .5s ease both; }
-
-  /* Pause / play for the car and the board */
-  .pause { display: none; align-items: center; gap: 8px; font: 700 12px var(--mono); color: var(--ink); cursor: pointer;
-    background: rgba(255,253,244,0.58); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
-    border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 rgba(29,35,48,0.32); padding: 7px 11px; transition: transform .12s ease, box-shadow .12s ease; }
-  body.world-ready .pause { display: flex; }
-  /* One next to "Scroll to drive" on the intro card; a copy in the corner appears once that card has scrolled away */
-  .pause-float { position: fixed; top: 14px; right: 14px; z-index: 3; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s, transform .12s ease, box-shadow .12s ease; }
-  body.past-hero .pause-float { opacity: 1; visibility: visible; }
-  .hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .hint .pause { box-shadow: 2px 2px 0 rgba(29,35,48,0.32); }
-  .pause:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(29,35,48,0.32); }
-  .pause .ico { width: 10px; height: 11px; border-left: 3.5px solid var(--ink); border-right: 3.5px solid var(--ink); }
-  body.world-paused .pause .ico { width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
-
-  /* Content sits on game cards. On wide screens they run down the left and the car drives on the right;
-     on narrow screens they're centred, with open board between sections for the car. */
-  .hero, .section { position: relative; z-index: 2; width: min(620px, calc(100% - 28px)); margin: 0 auto; }
-  @keyframes lap { from { opacity: 0; transform: translateY(14px); } }
-  body.lapped .hero, body.lapped .section { animation: lap .45s ease both; }
-  @media (prefers-reduced-motion: reduce) { body.lapped .hero, body.lapped .section { animation: none; } }
-  /* frosted glass: the board shows through, blurred */
-  .card { background: rgba(255,253,244,0.58); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 rgba(29,35,48,0.32); padding: 26px; }
-  .card + .card, .rows, .row + .row, .more { margin-top: 18px; }
-  .section { padding-bottom: 64vh; }
-  .section:last-of-type { padding-bottom: 46vh; }
-
-  .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 7vh 0 0; }
-  .hello, .hint { font-family: var(--mono); font-size: 14px; color: var(--soft); }
-  h1 { margin-top: 10px; font-family: var(--pixel); font-size: clamp(52px, 14vw, 88px); font-weight: 400; line-height: 0.9; letter-spacing: 0.01em; }
-  .tag { margin-top: 16px; font-size: clamp(16px, 2.2vw, 18px); line-height: 1.5; color: var(--soft); }
-  .ctas { margin-top: 26px; display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; }
-  .ctas a { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid var(--line); transition: border-color .2s ease; }
-  .ctas a:hover { border-bottom-color: var(--ink); }
-  .ctas a:first-child { padding: 10px 18px; border: 3px solid var(--ink); border-radius: 8px; background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
-  .ctas a:first-child:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-  .hint { margin-top: 24px; padding-top: 16px; border-top: 2px dashed var(--line); }
-
-  /* Section title card: coloured like the sign over the road */
-  .head { background: var(--accent); color: #fff; padding: 18px 26px; }
-  .head h2 { font-family: var(--pixel); font-size: clamp(40px, 8vw, 52px); font-weight: 400; line-height: 0.95; letter-spacing: 0.02em; }
-  .head .sub { margin-top: 6px; font-size: 14.5px; opacity: 0.92; }
-  #experience { --accent: #d4630c; }
-  #projects { --accent: var(--red); }
-  #skills { --accent: var(--blue); }
-  #contact { --accent: var(--purple); }
-
-  .kicker, .when, .num, .stack { font-family: var(--mono); }
-  .link { font-size: 14px; font-weight: 600; color: var(--link); text-decoration: none; border-bottom: 2px solid var(--line); transition: border-color .2s ease; }
-  .link:hover { border-bottom-color: currentColor; }
-  .stack { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--soft); }
-  h3 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0.01em; }
-  h3 a { color: inherit; text-decoration: none; }
-  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-  /* Featured project */
-  .kicker { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
-  .feature h3 { margin-top: 8px; font-size: clamp(34px, 6.5vw, 44px); line-height: 1; }
-  .lede { margin-top: 14px; font-size: 16px; line-height: 1.6; }
-  .figures { margin-top: 20px; padding-top: 16px; border-top: 2px dashed var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; }
-  .figures dt { font-family: var(--mono); font-size: 19px; font-weight: 700; white-space: nowrap; }
-  .figures dd { margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--soft); max-width: 17ch; }
-  .links { padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
-  .shot, .row-shot { display: block; margin-top: 20px; border-radius: 8px; overflow: hidden; background: #0b0b0d; border: 3px solid var(--ink); transition: transform .2s ease; }
-  .shot:hover, .row-shot:hover { transform: translateY(-3px); }
-  .shot img, .row-shot img { width: 100%; height: auto; display: block; }
-
-  /* The other projects: one card each */
-  .rows { list-style: none; }
-  .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .num { font-size: 13px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 5px; padding: 2px 7px; }
-  .when { font-size: 12px; color: var(--soft); white-space: nowrap; }
-  .row h3 { margin-top: 12px; font-size: clamp(29px, 5.4vw, 36px); line-height: 1.05; }
-  .row p { margin-top: 8px; font-size: 15.5px; line-height: 1.6; }
-  .links .note { font-size: 13px; color: var(--soft); }
-
-  /* Experience: one card per role */
-  .company { display: flex; align-items: center; gap: 14px; }
-  .company .logo { flex: none; width: 56px; height: 56px; padding: 7px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 rgba(29,35,48,0.32); }
-  .company-text { flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .company-name { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
-  .company-name:hover { text-decoration: underline; }
-  .company .when { margin-left: auto; }
-  .job ul { margin-top: 10px; padding-left: 1.15em; }
-  .job li { font-size: 15.5px; line-height: 1.6; }
-  .job li + li { margin-top: 6px; }
-
-  .more h3 { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
-  .more ul { margin-top: 12px; list-style: none; display: grid; gap: 10px; }
-  .more a { font-weight: 600; color: var(--link); text-decoration: none; }
-  .more a:hover { text-decoration: underline; }
-  .more span { color: var(--soft); font-size: 14px; }
-
-  /* Skills */
-  .skills { padding-top: 10px; padding-bottom: 10px; }
-  .skill-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 14px 0; align-items: start; }
-  .skill-row + .skill-row { border-top: 2px dashed var(--line); }
-  .skill-row h3 { font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--soft); padding-top: 4px; }
-  .tags { display: flex; flex-wrap: wrap; list-style: none; font-family: var(--mono); font-size: 13px; line-height: 1.9; }
-  .tags li + li::before { content: "/"; margin: 0 0.65em; color: var(--soft); opacity: 0.6; }
-  @media (max-width: 560px) { .skill-row { grid-template-columns: 1fr; gap: 6px; } .card { padding: 20px; } .head { padding: 16px 20px; } }
-
-  /* Contact: the last space on the board */
-  .contact-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .contact-links a { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; transition: border-color .2s ease; }
-  .contact-links a:hover { border-bottom-color: var(--ink); }
-
-
-  @media (min-width: 1000px) {
-    .hero, .section { width: min(860px, 60vw); margin-left: clamp(24px, 4vw, 72px); }
-    .hero { justify-content: center; padding: 0; }
-    .section { padding-bottom: 26vh; }
-    .section:last-of-type { padding-bottom: 30vh; }
-  }
-
-  /* Resume viewer */
-  .viewer {
-    position: fixed; inset: 0; z-index: 10;
-    background: rgba(10,30,60,0.45);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    display: flex; flex-direction: column; align-items: center;
-    opacity: 0; pointer-events: none; transition: opacity .25s ease;
-  }
-  .viewer.open { opacity: 1; pointer-events: auto; }
-  .viewer-bar {
-    width: 100%; max-width: 880px; padding: 12px 16px;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .viewer-bar .title { color: #fff; font-weight: 700; }
-  .viewer-bar .actions { display: flex; gap: 8px; }
-  .viewer-bar a, .viewer-bar button {
-    font: 600 14px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer;
-    background: rgba(255,255,255,0.9); color: var(--ink); border: 0; text-decoration: none;
-  }
-  .viewer-pages {
-    width: 100%; max-width: 880px; flex: 1; overflow-y: auto;
-    padding: 0 16px 32px; display: flex; flex-direction: column; gap: 16px; align-items: center;
-  }
-  .viewer-pages canvas { width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
-  .viewer-pages .loading { color: #fff; margin-top: 40px; }
-  body.no-scroll { overflow: hidden; }
 </style>
 </head>
 <body>
-  <canvas id="world" aria-hidden="true"></canvas>
-  <button type="button" class="pause pause-float" data-pause aria-pressed="false" aria-label="Pause the car and board animation"><span class="ico" aria-hidden="true"></span><span class="txt">Pause</span></button>
-
-  <header class="hero" id="top">
-    <div class="card">
-      <p class="hello">// hi, I'm</p>
-      <h1>Colby Okazaki</h1>
-      <p class="tag">CS student at UC Santa Cruz and software engineer building full-stack, real-time web apps with TypeScript, React, and Node.</p>
-      <div class="ctas">
-        <a href="#projects">View projects</a>
-        <a href="resume.pdf" class="open-resume">Resume</a>
-        <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="hint"><span>Scroll to drive ↓</span><button type="button" class="pause" data-pause aria-pressed="false" aria-label="Pause the car and board animation"><span class="ico" aria-hidden="true"></span><span class="txt">Pause</span></button></p>
-    </div>
+  <header class="hero">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <h1 class="sig" aria-label="Colby Okazaki">
+      <svg id="sig" aria-hidden="true"><text id="sigtext" x="0" y="0"></text></svg>
+    </h1>
+    <p class="tagline fade"><i></i>Software engineer · UC Santa Cruz<i></i></p>
   </header>
 
-  <section class="section" id="experience">
-    <div class="card head">
-      <h2>Experience</h2>
-      <p class="sub">Where I'm building right now.</p>
-    </div>
-
-    <article class="card row job">
-      <div class="company">
-        <img class="logo" src="images/blueprint-logo.png" width="56" height="56" alt="Blueprint logo">
-        <div class="company-text">
-          <a class="company-name" href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a>
-        </div>
-        <span class="when">Oct 2026 – now</span>
+  <main class="fade">
+    <section id="about">
+      <div class="label"><span>01</span>About</div>
+      <p class="intro">I'm Colby, a CS student at UC Santa Cruz. <strong>I build back ends that keep working when things go wrong:</strong> queues that survive crashed workers, pipelines that scale out, and apps people use every day.</p>
+      <div class="links">
+        <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Resume <span class="arr">↗</span></a>
+        <a class="btn" href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn" href="mailto:colbyokazaki@gmail.com">Email <span class="arr">↗</span></a>
       </div>
-      <h3>Software Developer</h3>
-      <p>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures that serves 1,000+ active users.</p>
-      <ul>
-        <li>Developing the app in React Native, Expo and TypeScript.</li>
-        <li>Building REST APIs in Node.js and Express for authentication, role-based access control, event management and attendee registration.</li>
-        <li>Designing PostgreSQL schemas for users, events, registrations, notifications and volunteer records, with server-side accessibility checks that make sure each participant is compatible with the event.</li>
-      </ul>
-      <p class="stack">React Native / Expo / TypeScript / Node.js / Express / PostgreSQL / REST APIs</p>
-    </article>
-  </section>
+    </section>
 
-  <main class="section" id="projects">
-    <div class="card head">
-      <h2>Projects</h2>
-      <p class="sub">Selected work.</p>
-    </div>
+    <section id="experience">
+      <div class="label"><span>02</span>Experience</div>
+      <article class="card job">
+        <div class="logo"><img src="images/blueprint-logo.png" alt="Blueprint logo"></div>
+        <div>
+          <div class="row"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
+          <p class="org"><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
+          <ul class="points">
+            <li>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures with 1,000+ active users.</li>
+            <li>REST APIs in Node.js and Express for auth, role-based access, events and registration.</li>
+            <li>PostgreSQL schemas with server-side accessibility checks for participant and event compatibility.</li>
+          </ul>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+    </section>
 
-    <ol class="rows">
-      <li class="card row">
-        <div class="row-top"><span class="num">01</span></div>
-        <h3><a href="projects/cloud-image-processing-pipeline.html">Cloud Image Processing Pipeline</a></h3>
-        <p>Upload up to 500 images at once and a pool of OpenCV workers resizes them in parallel. The browser sends images straight to S3 with presigned URLs, so the bytes never pass through the FastAPI service, and each image becomes a job on an SQS queue. Four workers process a 685 MB batch of camera photos at 3,268 images a minute, 2.4× one worker. In chaos tests with 205 worker crashes, no result was lost or duplicated.</p>
-        <p class="stack">Python / FastAPI / React / AWS S3, SQS, EC2 / PostgreSQL / Redis / OpenCV / Docker</p>
-        <div class="links">
-          <a class="link" href="projects/cloud-image-processing-pipeline.html">Details →</a>
-          <a class="link" href="https://github.com/colby-okazaki/cloud-image-processing-pipeline" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </li>
-      <li class="card row">
-        <div class="row-top"><span class="num">02</span><span class="when">In progress</span></div>
-        <h3><a href="projects/traffic-flow-forecasting.html">Traffic Flow Forecasting Platform</a></h3>
-        <p>Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor. An Express and TypeScript API asks a FastAPI model service for predictions, saves each one with the model version that made it, and caches results in Redis. Models are scored with walk-forward backtesting, so no forecast sees the future, and a React dashboard maps every sensor and charts actual against predicted flow.</p>
-        <p class="stack">TypeScript / Express / Python / FastAPI / PostgreSQL / Redis / React / Leaflet / Docker</p>
-        <div class="links">
-          <a class="link" href="projects/traffic-flow-forecasting.html">Details →</a>
-          <a class="link" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </li>
-      <li class="card row">
-        <div class="row-top"><span class="num">03</span></div>
-        <h3><a href="projects/fault-tolerant-job-queue.html">Fault-Tolerant Job Queue</a></h3>
-        <p>A background job system that keeps going when workers crash. An Express API queues jobs in Redis Streams for a pool of workers, with retries and exponential backoff, a dead-letter queue you can replay, per-client rate limiting, and full job history in PostgreSQL. In a chaos test of 2,000 jobs, 10 workers were killed mid-run: 22 duplicate deliveries were caught and skipped, and no job was lost or run twice.</p>
-        <p class="stack">TypeScript / Node.js / Express / Redis Streams / PostgreSQL / Docker</p>
-        <div class="links">
-          <a class="link" href="projects/fault-tolerant-job-queue.html">Details →</a>
-          <a class="link" href="https://github.com/colby-okazaki/fault-tolerant-job-queue" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </li>
-      <li class="card row">
-        <div class="row-top"><span class="num">04</span></div>
-        <h3><a href="projects/collaborative-whiteboard.html">Collaborative Whiteboard</a></h3>
-        <p>Draw with other people on one canvas, live, in room-based boards with pens, shapes and sticky notes. Conflicting note edits are settled with expiring locks and version checks. Boards are saved to PostgreSQL, and a GitHub Actions pipeline runs 347 Jest tests against a real database before each deploy to Render, where sync takes about 45ms over the internet.</p>
-        <p class="stack">React / Konva.js / Socket.io / Node.js / Express / PostgreSQL / Redis / Docker / Jest / CI/CD</p>
-        <div class="links">
-          <a class="link" href="projects/collaborative-whiteboard.html">Details →</a>
-          <a class="link" href="https://collab-whiteboard-vhsh.onrender.com" target="_blank" rel="noopener">Live demo →</a>
-          <a class="link" href="https://github.com/colby-okazaki/collab-whiteboard" target="_blank" rel="noopener">Code →</a>
-          <span class="note">Free hosting, so the first visit can take a minute</span>
-        </div>
-        <a class="row-shot" href="https://collab-whiteboard-vhsh.onrender.com" target="_blank" rel="noopener" aria-label="Open the live demo">
-          <img src="images/whiteboard.jpg?v=2" width="1100" height="461" loading="lazy" alt="A hand-drawn sketch on the live whiteboard: a smiling stick figure waving, standing on green grass under an orange sun">
-        </a>
-      </li>
-    </ol>
-
+    <section id="projects">
+      <div class="label"><span>03</span>Projects</div>
+      <a class="card proj" href="projects/cloud-image-processing-pipeline.html">
+        <div class="row"><span class="num">01</span><span class="stat">3,268 images/min</span></div>
+        <h3>Cloud Image Processing Pipeline <span class="arr">↗</span></h3>
+        <p>Batch image processing on AWS S3 and SQS. OpenCV workers scale out, and 205 crashes lost no results.</p>
+        <ul class="chips"><li>Python</li><li>FastAPI</li><li>AWS</li><li>OpenCV</li><li>PostgreSQL</li><li>Docker</li></ul>
+      </a>
+      <a class="card proj" href="projects/traffic-flow-forecasting.html">
+        <div class="row"><span class="num">02</span><span class="stat wip">In progress</span></div>
+        <h3>Traffic Flow Forecasting Platform <span class="arr">↗</span></h3>
+        <p>Forecasts freeway traffic per sensor, 15 to 60 minutes ahead, and shows how accurate each forecast was.</p>
+        <ul class="chips"><li>TypeScript</li><li>Express</li><li>FastAPI</li><li>Redis</li><li>React</li><li>Leaflet</li></ul>
+      </a>
+      <a class="card proj" href="projects/fault-tolerant-job-queue.html">
+        <div class="row"><span class="num">03</span><span class="stat">0 jobs lost</span></div>
+        <h3>Fault-Tolerant Job Queue <span class="arr">↗</span></h3>
+        <p>Background jobs on Redis Streams with retries, a dead-letter queue and crash recovery, chaos-tested on 2,000 jobs.</p>
+        <ul class="chips"><li>TypeScript</li><li>Node.js</li><li>Redis Streams</li><li>PostgreSQL</li><li>Docker</li></ul>
+      </a>
+      <a class="card proj" href="projects/collaborative-whiteboard.html">
+        <div class="row"><span class="num">04</span><span class="stat">~45ms sync</span></div>
+        <h3>Collaborative Whiteboard <span class="arr">↗</span></h3>
+        <p>Draw with other people on one canvas, live, with 347 tests running in CI before every deploy.</p>
+        <ul class="chips"><li>React</li><li>Konva.js</li><li>Socket.io</li><li>PostgreSQL</li><li>Jest</li></ul>
+      </a>
+    </section>
   </main>
 
-  <section class="section" id="skills">
-    <div class="card head">
-      <h2>Skills</h2>
-      <p class="sub">What I work with day to day.</p>
+  <footer class="fade">
+    <div class="cta">
+      <p>Want to work together?</p>
+      <a href="mailto:colbyokazaki@gmail.com">Say hello</a>
     </div>
-
-    <div class="card skills">
-      <div class="skill-row">
-        <h3>Languages</h3>
-        <ul class="tags"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>C</li><li>PostgreSQL</li><li>HTML/CSS</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>Frontend</h3>
-        <ul class="tags"><li>React</li><li>React Native</li><li>Expo</li><li>Next.js</li><li>Konva.js</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>Backend &amp; Data</h3>
-        <ul class="tags"><li>Node.js</li><li>Express</li><li>Socket.io</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li><li>REST APIs</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>Testing</h3>
-        <ul class="tags"><li>Jest</li><li>React Testing Library</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>ML &amp; Vision</h3>
-        <ul class="tags"><li>PyTorch</li><li>OpenCV</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>Tools</h3>
-        <ul class="tags"><li>Git</li><li>Docker</li><li>CI/CD</li><li>VS Code</li><li>Cursor</li><li>Claude Code</li><li>Vercel</li></ul>
-      </div>
-      <div class="skill-row">
-        <h3>Operating Systems</h3>
-        <ul class="tags"><li>macOS</li><li>Linux</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <footer class="section" id="contact">
-    <div class="card head">
-      <h2>Contact</h2>
-      <p class="sub">One lap done. Say hi, or keep driving.</p>
-    </div>
-    <div class="card contact-links">
-      <a href="mailto:colbyokazaki@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub</a>
-      <a href="resume.pdf" class="open-resume">Resume</a>
+    <div class="base">
+      <span>© 2026 Colby Okazaki · Santa Cruz, CA</span>
+      <nav><a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn</a><a href="#top" onclick="scrollTo(0,0);return false">Top ↑</a></nav>
     </div>
   </footer>
 
-  <div class="viewer" id="resume-viewer" role="dialog" aria-modal="true" aria-label="Resume">
-    <div class="viewer-bar">
-      <span class="title">Resume</span>
-      <div class="actions">
-        <a href="resume.pdf" download="Colby-Okazaki-Resume.pdf">Download PDF</a>
-        <button type="button" id="close-resume" aria-label="Close resume">Close ✕</button>
-      </div>
-    </div>
-    <div class="viewer-pages" id="resume-pages"></div>
-  </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-  // Render the resume PDF right on the page with pdf.js, so it shows instead of downloading
-  (() => {
-    const viewer = document.getElementById('resume-viewer');
-    const pages = document.getElementById('resume-pages');
-    let rendered = false;
+<script>
+(() => {
+  const NAME = "Colby Okazaki", FONT = "Allura";
+  const svg = document.getElementById("sig"), text = document.getElementById("sigtext");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
 
-    async function render() {
-      pages.innerHTML = '<p class="loading">Loading resume…</p>';
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await pdfjsLib.getDocument('resume.pdf').promise;
-      pages.innerHTML = '';
-      // Render at a high resolution so text stays sharp when zoomed
-      const scale = 2 * Math.min(window.devicePixelRatio || 1, 2);
-      for (let n = 1; n <= pdf.numPages; n++) {
-        const page = await pdf.getPage(n);
-        const vp = page.getViewport({ scale });
-        const c = document.createElement('canvas');
-        c.width = vp.width; c.height = vp.height;
-        pages.appendChild(c);
-        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-      }
-      rendered = true;
-    }
+  // Lay out the name, one tspan per letter so each can be traced in turn, and fit the viewBox to it.
+  function layout() {
+    text.setAttribute("font-family", `"${FONT}", cursive`);
+    text.setAttribute("font-size", 80);
+    text.innerHTML = [...NAME].map((c, i) => `<tspan style="--t:${(i * 0.075).toFixed(3)}s;--d:.55s">${c === " " ? "&#160;" : c}</tspan>`).join("");
+    const b = text.getBBox(), pad = 6;
+    svg.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + pad * 2} ${b.height + pad * 2}`);
+  }
 
-    function open(e) {
-      if (!window.pdfjsLib) return; // fall back to the plain PDF link
-      e.preventDefault();
-      viewer.classList.add('open');
-      document.body.classList.add('no-scroll');
-      if (!rendered) render().catch(() => {
-        pages.innerHTML = '<p class="loading">Couldn\'t load the preview. <a href="resume.pdf" style="color:#fff">Open the PDF</a></p>';
-      });
-    }
+  // Draw the name in place, then fade in the rest.
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    if (reduce) { document.documentElement.classList.remove("drawing"); return; }
+    scrollTo({ top: 0, behavior: "instant" });
+    document.documentElement.classList.add("drawing");
+    text.querySelectorAll("tspan").forEach(t => { t.style.animation = "none"; t.getBBox(); t.style.animation = ""; });   // restart the letter animations
+    timers.push(setTimeout(finish, (NAME.length - 1) * 75 + 550 + 300));
+  }
+  function finish() { timers.forEach(clearTimeout); document.documentElement.classList.remove("drawing"); }
 
-    function close() {
-      viewer.classList.remove('open');
-      document.body.classList.remove('no-scroll');
-    }
+  // Any click, key or scroll skips straight to the page.
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(e => addEventListener(e, ev => {
+    if (document.documentElement.classList.contains("drawing")) finish();
+  }, { passive: true }));
 
-    document.querySelectorAll('.open-resume').forEach(a => a.addEventListener('click', open));
-    document.getElementById('close-resume').addEventListener('click', close);
-    viewer.addEventListener('click', e => { if (e.target === viewer || e.target === pages) close(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  })();
-  </script>
+  // Card spotlight follows the pointer.
+  document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`);
+  }));
 
-  <script type="importmap">
-  { "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  } }
-  </script>
-  <script type="module" src="world.js?v=9"></script>   <!-- bump v when world.js or the models change, so browsers don't keep an old copy -->
+  document.fonts.load(`80px "${FONT}"`).then(() => { layout(); play(); });
+})();
+</script>
+<script src="constellation.js?v=1"></script>
 </body>
 </html>

@@ -2,16 +2,15 @@
 
 **Live site: [colby-okazaki.github.io/portfolio](https://colby-okazaki.github.io/portfolio/)**
 
-My personal portfolio, built as a 3D board game. A voxel car drives around a looping road of coloured spaces as you scroll, stopping at a sign for each section: Experience, Projects, Skills and Contact. The content sits on game cards over the board, and the resume opens in an in-page viewer instead of downloading.
+My personal portfolio. A dark, single-column page that opens with my name writing itself out as a signature, over a slowly drifting constellation of points. Below it are About, Experience and Projects, with a page for each project.
 
 ## How it works
 
-- **The board** (`world.js`) is a [three.js](https://threejs.org/) scene. The car's place on the road follows the scroll position, and the rest of the scene is positioned from the car, so it looks the same whichever way you scroll. A Pause button holds the board still while the page scrolls on its own. For visitors with reduced motion turned on, the background animation stops and the car moves with the scroll without easing.
-- **The models** (car, houses, trees, windmill, dice and so on) are made in Blender by `blender/build_models.py` and exported to `models/world.glb`.
-- **The resume** is rendered on the page with [PDF.js](https://mozilla.github.io/pdf.js/).
+- **The signature** is SVG text in the Allura font, one `tspan` per letter. Each letter's outline is traced with a CSS `stroke-dashoffset` animation and then filled in, one after another. A click, key press or scroll skips the intro, and it doesn't play for visitors with reduced motion turned on.
+- **The background** (`constellation.js`) is a canvas of points that drift slowly and are joined by thin lines when they're close. Lines also reach toward the cursor. It pauses once the first screen is scrolled away.
 - **Project pages** in `projects/` give each project more detail, linked from its card. They share `projects/project.css`.
 
-Plain HTML, CSS and JavaScript, with no build step. three.js and PDF.js load from a CDN.
+Plain HTML, CSS and JavaScript, with no build step and no libraries. Fonts are Allura, Geist and Geist Mono from Google Fonts.
 
 ## Run locally
 
@@ -19,15 +18,10 @@ Plain HTML, CSS and JavaScript, with no build step. three.js and PDF.js load fro
 python3 -m http.server 8765
 ```
 
-Then open http://localhost:8765. The page has to be served over HTTP, not opened as a file, because the board loads `world.js` as a module and fetches the model file.
+Then open http://localhost:8765.
 
 ## Updating
 
 - **Resume:** replace `resume.pdf` with the new PDF, keeping the same name.
 - **Projects:** edit the cards in the `#projects` section of `index.html` and the matching page in `projects/`.
-- **Screenshots:** project images live in `images/`. `images/preview.jpg` is the link preview shown when the site is shared.
-- **Models:** edit `blender/build_models.py`, then rebuild `models/world.glb`:
-
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender -b --python blender/build_models.py
-```
+- **Images:** project screenshots and the Blueprint logo live in `images/`. `images/preview.jpg` is the link preview shown when the site is shared (1200 × 630).
