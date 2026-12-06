@@ -69,6 +69,7 @@
   .jump a:hover { border-color: var(--accent); color: var(--ink); }
   .jump a:hover span { color: var(--accent); }
   .jump a:hover .dn { transform: translateY(2px); }
+  .jump a:hover .up2 { transform: translateY(-2px); }
   .jump a:hover .up { transform: translate(2px, -2px); }
   .jump a:hover .rt { transform: translateX(2px); }
 
@@ -156,34 +157,6 @@
   </header>
 
   <main class="fade">
-    <section id="about">
-      <div class="label">About</div>
-      <p class="intro"><span>hey, I'm Colby.</span><span>I study computer science at UC Santa Cruz and build software at Blueprint, mostly the back-end parts that keep everything running.</span></p>
-      <nav class="jump" aria-label="Shortcuts">
-        <a href="#projects">Projects <span class="dn">↓</span></a>
-        <a href="#experience">Experience <span class="dn">↓</span></a>
-        <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub <span class="up">↗</span></a>
-        <a href="resume.html">Resume <span class="rt">→</span></a>
-      </nav>
-    </section>
-
-    <section id="experience">
-      <div class="label">Experience</div>
-      <article class="card job">
-        <div class="logo"><img src="images/blueprint-logo.png" alt="Blueprint logo"></div>
-        <div>
-          <div class="row"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
-          <p class="org"><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
-          <ul class="points">
-            <li>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures with 1,000+ active users.</li>
-            <li>REST APIs in Node.js and Express for auth, role-based access, events and registration.</li>
-            <li>PostgreSQL schemas with server-side accessibility checks for participant and event compatibility.</li>
-          </ul>
-          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
-        </div>
-      </article>
-    </section>
-
     <section id="projects">
       <div class="label">Projects</div>
       <a class="card proj" href="projects/cloud-image-processing-pipeline.html">
@@ -212,6 +185,34 @@
       </a>
     </section>
 
+    <section id="about">
+      <div class="label">About</div>
+      <p class="intro"><span>hey, I'm Colby.</span><span>I study computer science at UC Santa Cruz and build software at Blueprint, mostly the back-end parts that keep everything running.</span></p>
+      <nav class="jump" aria-label="Shortcuts">
+        <a href="#projects">Projects <span class="up2">↑</span></a>
+        <a href="#experience">Experience <span class="dn">↓</span></a>
+        <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub <span class="up">↗</span></a>
+        <a href="resume.html">Resume <span class="rt">→</span></a>
+      </nav>
+    </section>
+
+    <section id="experience">
+      <div class="label">Experience</div>
+      <article class="card job">
+        <div class="logo"><img src="images/blueprint-logo.png" alt="Blueprint logo"></div>
+        <div>
+          <div class="row"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
+          <p class="org"><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
+          <ul class="points">
+            <li>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures with 1,000+ active users.</li>
+            <li>REST APIs in Node.js and Express for auth, role-based access, events and registration.</li>
+            <li>PostgreSQL schemas with server-side accessibility checks for participant and event compatibility.</li>
+          </ul>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+    </section>
+
     <section id="contact">
       <div class="label">Contact</div>
       <p class="reach-note">Want to work together? Email is the fastest way to reach me.</p>
@@ -228,7 +229,6 @@
       <nav><a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn</a><a href="#top" onclick="scrollTo(0,0);return false">Top ↑</a></nav>
     </div>
   </footer>
-
 
 <script>
 (() => {
