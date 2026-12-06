@@ -132,7 +132,7 @@
 
   /* Constellation canvas (constellation.js), fading out toward the edges */
   #bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; transition: opacity 1.2s ease;
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 45%, transparent 100%); }
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); }
   .drawing #bg { opacity: 0; }
 
   @media (max-width: 560px) {
@@ -271,6 +271,6 @@
   document.fonts.load(`80px "${FONT}"`).then(() => { layout(); play(); });
 })();
 </script>
-<script src="constellation.js?v=2"></script>
+<script src="constellation.js?v=3"></script>
 </body>
 </html>
