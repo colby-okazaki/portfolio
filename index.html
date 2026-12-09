@@ -68,7 +68,6 @@
   .jump a:hover { border-color: var(--accent); color: var(--ink); }
   .jump a:hover span { color: var(--accent); }
   .jump a:hover .dn { transform: translateY(2px); }
-  .jump a:hover .up2 { transform: translateY(-2px); }
   .jump a:hover .up { transform: translate(2px, -2px); }
   .jump a:hover .rt { transform: translateX(2px); }
 
@@ -95,7 +94,7 @@
   .logo { width: 48px; height: 48px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
   .logo img { width: 34px; height: 34px; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
-  .job h3, .proj h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+  .job h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
   .job .org { font-size: 14px; color: var(--soft); margin-top: 1px; }
   .job .org a { border-bottom: 1px solid var(--line-2); } .job .org a:hover { color: var(--accent); border-color: var(--accent); }
   .when { font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
@@ -106,13 +105,22 @@
   .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .chips li { list-style: none; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 6px; font: 11.5px var(--mono); color: var(--soft); background: var(--panel-2); }
 
-  .proj .num { font: 12px var(--mono); color: var(--faint); }
-  .proj h3 { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
-  .proj h3 .arr { font: 13px var(--mono); color: var(--faint); transition: transform .2s, color .2s; }
-  .proj:hover h3 .arr { transform: translate(3px, -3px); color: var(--accent); }
-  .proj p { margin-top: 6px; font-size: 14.5px; color: var(--soft); }
-  .stat { font: 500 12px var(--mono); color: var(--accent); padding: 3px 9px; border-radius: 6px; background: var(--accent-dim); white-space: nowrap; }
-  .stat.wip { color: #fbbf24; background: rgba(251,191,36,.1); }
+  /* Projects: a numbered list split by thin lines, like Contact */
+  .works { list-style: none; border-bottom: 1px solid var(--line); }
+  .works a { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px 18px; align-items: baseline; padding: 26px 6px; border-top: 1px solid var(--line);
+    transition: background .25s; }
+  .works a:hover { background: linear-gradient(90deg, rgba(165,180,252,.045), transparent 70%); }
+  .works .n { font: 12px var(--mono); color: var(--faint); transition: color .15s; }
+  .works .t { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; letter-spacing: -.01em; color: var(--ink); transition: color .15s; }
+  .works .arr { font: 13px var(--mono); color: var(--faint); transition: transform .2s, color .15s; }
+  .works .d { display: block; margin-top: 6px; font-size: 14.5px; color: var(--soft); max-width: 52ch; }
+  .works .stack { display: block; margin-top: 12px; font: 11.5px var(--mono); letter-spacing: .02em; color: var(--faint); }
+  .works .m { font: 12px var(--mono); color: var(--soft); white-space: nowrap; transition: color .15s; }
+  .works .m.wip { display: inline-flex; align-items: center; gap: 7px; color: #d6b26a; }
+  .works .m.wip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .works a:hover .n, .works a:hover .t, .works a:hover .arr { color: var(--accent); }
+  .works a:hover .m:not(.wip) { color: var(--ink); }
+  .works a:hover .arr { transform: translate(3px, -3px); }
 
   /* ---------- Footer ---------- */
   footer { max-width: 680px; margin: 72px auto 0; padding: 0 24px 40px; }
@@ -138,6 +146,7 @@
   @media (max-width: 560px) {
     .reach a { grid-template-columns: 104px 1fr auto; gap: 10px; } .reach .v { font-size: 14.5px; }
     .card { padding: 18px; }
+    .works a { grid-template-columns: 28px 1fr; padding: 22px 4px; } .works .m { grid-column: 2; margin-top: 4px; }
     .job { grid-template-columns: 1fr; gap: 14px; }
     .row { flex-wrap: wrap; row-gap: 4px; }
     .tagline { font-size: 11px; letter-spacing: .12em; white-space: nowrap; } .tagline i { display: none; }
@@ -156,43 +165,41 @@
   </header>
 
   <main class="fade">
-    <section id="projects">
-      <div class="label">Projects</div>
-      <a class="card proj" href="projects/cloud-image-processing-pipeline.html">
-        <div class="row"><span class="num">01</span><span class="stat">3,268 images/min</span></div>
-        <h3>Cloud Image Processing Pipeline <span class="arr">↗</span></h3>
-        <p>Batch image processing on AWS S3 and SQS. OpenCV workers scale out, and 205 crashes lost no results.</p>
-        <ul class="chips"><li>Python</li><li>FastAPI</li><li>AWS</li><li>OpenCV</li><li>PostgreSQL</li><li>Docker</li></ul>
-      </a>
-      <a class="card proj" href="projects/traffic-flow-forecasting.html">
-        <div class="row"><span class="num">02</span><span class="stat wip">In progress</span></div>
-        <h3>Traffic Flow Forecasting Platform <span class="arr">↗</span></h3>
-        <p>Forecasts freeway traffic per sensor, 15 to 60 minutes ahead, and shows how accurate each forecast was.</p>
-        <ul class="chips"><li>TypeScript</li><li>Express</li><li>FastAPI</li><li>Redis</li><li>React</li><li>Leaflet</li></ul>
-      </a>
-      <a class="card proj" href="projects/fault-tolerant-job-queue.html">
-        <div class="row"><span class="num">03</span><span class="stat">0 jobs lost</span></div>
-        <h3>Fault-Tolerant Job Queue <span class="arr">↗</span></h3>
-        <p>Background jobs on Redis Streams with retries, a dead-letter queue and crash recovery, chaos-tested on 2,000 jobs.</p>
-        <ul class="chips"><li>TypeScript</li><li>Node.js</li><li>Redis Streams</li><li>PostgreSQL</li><li>Docker</li></ul>
-      </a>
-      <a class="card proj" href="projects/collaborative-whiteboard.html">
-        <div class="row"><span class="num">04</span><span class="stat">~45ms sync</span></div>
-        <h3>Collaborative Whiteboard <span class="arr">↗</span></h3>
-        <p>Draw with other people on one canvas, live, with 347 tests running in CI before every deploy.</p>
-        <ul class="chips"><li>React</li><li>Konva.js</li><li>Socket.io</li><li>PostgreSQL</li><li>Jest</li></ul>
-      </a>
-    </section>
-
     <section id="about">
       <div class="label">About</div>
       <p class="intro"><span>hey, I'm Colby.</span><span>I study computer science at UC Santa Cruz and build software at Blueprint, mostly the back-end parts that keep everything running.</span></p>
       <nav class="jump" aria-label="Shortcuts">
-        <a href="#projects">Projects <span class="up2">↑</span></a>
+        <a href="#projects">Projects <span class="dn">↓</span></a>
         <a href="#experience">Experience <span class="dn">↓</span></a>
         <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub <span class="up">↗</span></a>
         <a href="resume.html">Resume <span class="rt">→</span></a>
       </nav>
+    </section>
+
+    <section id="projects">
+      <div class="label">Projects</div>
+      <ol class="works">
+        <li><a href="projects/cloud-image-processing-pipeline.html">
+          <span class="n">01</span>
+          <span class="body"><span class="t">Cloud Image Processing Pipeline <span class="arr">↗</span></span><span class="d">Batch image processing on AWS S3 and SQS. OpenCV workers scale out, and 205 crashes lost no results.</span><span class="stack">Python · FastAPI · AWS · OpenCV · PostgreSQL · Docker</span></span>
+          <span class="m">3,268 images/min</span>
+        </a></li>
+        <li><a href="projects/traffic-flow-forecasting.html">
+          <span class="n">02</span>
+          <span class="body"><span class="t">Traffic Flow Forecasting Platform <span class="arr">↗</span></span><span class="d">Forecasts freeway traffic per sensor, 15 to 60 minutes ahead, and shows how accurate each forecast was.</span><span class="stack">TypeScript · Express · FastAPI · Redis · React · Leaflet</span></span>
+          <span class="m wip">In progress</span>
+        </a></li>
+        <li><a href="projects/fault-tolerant-job-queue.html">
+          <span class="n">03</span>
+          <span class="body"><span class="t">Fault-Tolerant Job Queue <span class="arr">↗</span></span><span class="d">Background jobs on Redis Streams with retries, a dead-letter queue and crash recovery, chaos-tested on 2,000 jobs.</span><span class="stack">TypeScript · Node.js · Redis Streams · PostgreSQL · Docker</span></span>
+          <span class="m">0 jobs lost</span>
+        </a></li>
+        <li><a href="projects/collaborative-whiteboard.html">
+          <span class="n">04</span>
+          <span class="body"><span class="t">Collaborative Whiteboard <span class="arr">↗</span></span><span class="d">Draw with other people on one canvas, live, with 347 tests running in CI before every deploy.</span><span class="stack">React · Konva.js · Socket.io · PostgreSQL · Jest</span></span>
+          <span class="m">~45ms sync</span>
+        </a></li>
+      </ol>
     </section>
 
     <section id="experience">
