@@ -9,7 +9,7 @@ My personal portfolio. A dark, single-column page that opens with my name writin
 - **The signature** is SVG text in the Allura font, one `tspan` per letter. Each letter's outline is traced with a CSS `stroke-dashoffset` animation and then filled in, one after another. A click, key press or scroll skips the intro, and it doesn't play for visitors with reduced motion turned on.
 - **The background** (`constellation.js`) is a canvas of points that drift slowly and are joined by thin lines when they're close. Lines also reach toward the cursor. It pauses once the first screen is scrolled away.
 - **Project pages** in `projects/` give each project more detail, linked from its card. They share `projects/project.css`.
-- **The resume page** (`resume.html`) shows the resume as an image, so it looks the same in every browser, with buttons to download or open the PDF.
+- **The resume page** (`resume.html`) shows the resume as an image, so it looks the same in every browser, with a button to open the PDF.
 
 Plain HTML, CSS and JavaScript, with no build step and no libraries. Fonts are Allura, Geist and Geist Mono from Google Fonts.
 
