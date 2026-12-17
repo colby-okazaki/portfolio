@@ -31,10 +31,10 @@
     </header>
 
     <dl class="card figures">
-      <div><dt>2,000</dt><dd>jobs in the chaos test</dd></div>
-      <div><dt>10</dt><dd>workers killed mid-run</dd></div>
-      <div><dt>22</dt><dd>duplicate deliveries caught and skipped</dd></div>
-      <div><dt>0</dt><dd>jobs lost or completed twice</dd></div>
+      <div><dt>50,000</dt><dd>jobs per chaos run on 8 workers</dd></div>
+      <div><dt>286</dt><dd>worker crashes across two runs</dd></div>
+      <div><dt>947</dt><dd>jobs a second on 8 workers, 6.0× one worker</dd></div>
+      <div><dt>0</dt><dd>jobs lost, stuck or completed twice</dd></div>
     </dl>
 
     <section class="card">
@@ -53,14 +53,16 @@
         <li><strong>Retries with jitter.</strong> Failed jobs wait 1s, 2s, 4s and so on, with random jitter so a burst of failures doesn&#x27;t retry all at once. Scheduling and promotion run in Lua scripts on Redis&#x27;s clock, so drifting worker clocks can&#x27;t stall retries.</li>
         <li><strong>Idempotent processing.</strong> Completion markers, execution leases and a second check after taking the lease mean a job delivered twice still runs once.</li>
         <li><strong>Heartbeats.</strong> A slow job on a live worker is never reclaimed. The chaos test found a bug where one worker crash caused healthy jobs to be discarded (5 per run); heartbeats brought that to 0.</li>
+        <li><strong>Bugs found at scale.</strong> A 50,000-job run exposed a worker killed between two writes leaving jobs stuck in processing forever. Saving to PostgreSQL first took it from 21 stuck jobs to 0.</li>
         <li><strong>Rate limiting.</strong> A per-client token bucket in Redis, shared across API instances. A client flooding the API got 99% of its requests rejected while four normal clients got every request through.</li>
-        <li><strong>Tested against real services.</strong> Integration tests run on real Redis and PostgreSQL, including skewed clocks, crashes before acknowledgement and racing API instances. CI runs them on every push.</li>
+        <li><strong>Metrics and dashboards.</strong> The API and every worker expose Prometheus metrics for throughput, failures, queue depth and job duration, with a ready-made Grafana dashboard that starts along with the rest of the stack.</li>
+        <li><strong>Tested against real services.</strong> 77 tests, including integration tests on real Redis and PostgreSQL with skewed clocks, crashes before acknowledgement and racing API instances. CI runs them on every push.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Stack</h2>
-      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Redis Streams</li><li>Lua</li><li>PostgreSQL</li><li>Docker Compose</li><li>Vitest</li><li>GitHub Actions</li></ul>
+      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Redis Streams</li><li>Lua</li><li>PostgreSQL</li><li>Prometheus</li><li>Grafana</li><li>Docker Compose</li><li>Vitest</li><li>GitHub Actions</li></ul>
     </section>
 
     <nav class="pager" aria-label="More projects">

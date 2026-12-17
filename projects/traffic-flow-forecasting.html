@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Traffic Flow Forecasting Platform · Colby Okazaki</title>
-<meta name="description" content="Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.">
+<meta name="description" content="Live speed and congestion forecasts for every Los Angeles freeway, 15, 30 and 60 minutes ahead, on a map with a time slider, and a record of how good each forecast was.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://colby-okazaki.github.io/portfolio/projects/traffic-flow-forecasting.html">
 <meta property="og:title" content="Traffic Flow Forecasting Platform · Colby Okazaki">
-<meta property="og:description" content="Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.">
+<meta property="og:description" content="Live speed and congestion forecasts for every Los Angeles freeway, 15, 30 and 60 minutes ahead, on a map with a time slider, and a record of how good each forecast was.">
 <meta property="og:image" content="https://colby-okazaki.github.io/portfolio/images/preview.jpg">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,42 +24,43 @@
 
   <main class="page">
     <header class="card head">
-      <p class="kicker">02 · in progress</p>
+      <p class="kicker">02</p>
       <h1>Traffic Flow Forecasting Platform</h1>
-      <p class="sub">Forecasts freeway traffic 15, 30 and 60 minutes ahead for each road sensor, and shows how good those forecasts really are.</p>
-      <div class="actions"><a class="btn" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">Code →</a><span class="note">Still being built. It runs locally on generated rush-hour data for five Los Angeles freeway sensors.</span></div>
+      <p class="sub">Live speed and congestion forecasts for every Los Angeles freeway, 15, 30 and 60 minutes ahead, on a map with a time slider, and a record of how good each forecast was.</p>
+      <div class="actions"><a class="btn" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">Code →</a><span class="note">Runs on live Caltrans data. Accuracy on LA traffic gets published once there are about four weeks of history to test on.</span></div>
     </header>
 
     <dl class="card figures">
-      <div><dt>15 / 30 / 60</dt><dd>minute forecast horizons</dd></div>
-      <div><dt>4</dt><dd>services: ingest, model, API, dashboard</dd></div>
-      <div><dt>MAE · RMSE · MAPE</dt><dd>error metrics on the dashboard</dd></div>
+      <div><dt>~1,800</dt><dd>detector stations on 21 LA freeways</dd></div>
+      <div><dt>5 min</dt><dd>new readings from the Caltrans feed</dd></div>
+      <div><dt>15 / 30 / 60</dt><dd>minute forecasts for every measuring station</dd></div>
     </dl>
 
     <section class="card">
       <h2>What it does</h2>
       <ul>
-        <li><strong>Collects readings.</strong> Flow, speed and lane occupancy from road sensors, stored in PostgreSQL.</li>
-        <li><strong>Forecasts each sensor.</strong> Pick a sensor on the map and generate a forecast for the next 15, 30 and 60 minutes.</li>
-        <li><strong>Shows the error.</strong> A dashboard charts actual against predicted flow, with MAE, RMSE and MAPE, so it&#x27;s clear how far off the model is.</li>
+        <li><strong>Collects live traffic.</strong> Reads the Caltrans PeMS feed for Los Angeles County every 5 minutes, covering about 1,800 freeway stations. The ones actually measuring, about 225 at a time, are stored in PostgreSQL with their flow and average speed.</li>
+        <li><strong>Maps congestion.</strong> Every freeway is drawn along its real shape in green, yellow or red, by how each station&#x27;s speed compares with its usual free-flow speed.</li>
+        <li><strong>Moves through time.</strong> A slider goes back over the stored history, ahead to the model&#x27;s 15, 30 and 60 minute forecasts, and up to a week out with the typical traffic for that weekday and time.</li>
+        <li><strong>Shows the error.</strong> For each station, a chart puts every forecast next to what actually happened, with MAE, RMSE and MAPE.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>How it&#x27;s built</h2>
       <ul>
-        <li><strong>Separate services.</strong> An Express and TypeScript API orchestrates a FastAPI model service, a Python ingestion pipeline and a React dashboard, so each part can be developed, tested and scaled on its own.</li>
-        <li><strong>Traceable predictions.</strong> Every prediction is saved with the model version that produced it. Recent predictions are cached in Redis, and the cache is cleared whenever a new forecast is written.</li>
-        <li><strong>Careful ingestion.</strong> Pluggable data sources, rule-based validation that records why each rejected row was rejected, idempotent bulk loading with PostgreSQL COPY, and an audit log for every run.</li>
-        <li><strong>Honest evaluation.</strong> Walk-forward backtesting means every forecast only uses data from before its cutoff, so the scores have no look-ahead leakage.</li>
-        <li><strong>Pluggable models.</strong> A model registry with a common forecaster interface, starting from a seasonal baseline (same weekday and time of day).</li>
-        <li><strong>Tested in CI.</strong> GitHub Actions runs the API, model and ingestion test suites, type-checks and builds the dashboard, and builds every Docker image on each push.</li>
+        <li><strong>Separate services.</strong> An Express and TypeScript API orchestrates a FastAPI model service, a live poller, a forecast worker and a React dashboard, all in Docker Compose.</li>
+        <li><strong>Live ingestion.</strong> The poller checks the feed every minute and catches up after outages shorter than about 35 minutes. It keeps Caltrans&#x27; estimates apart from real measurements, validates every row and records why rejected rows were rejected.</li>
+        <li><strong>Models compared fairly.</strong> XGBoost forecasts flow and speed for every sensor alongside a seasonal average and last value, so live accuracy can be compared on the same forecasts.</li>
+        <li><strong>No look-ahead.</strong> Training, backtests and live forecasts share one feature function, with tests that no feature can see data from after the forecast time. Scores come from walk-forward backtesting.</li>
+        <li><strong>Traceable predictions.</strong> Every prediction is saved with the model version that made it. New versions load without a restart, and recent forecasts are cached in Redis.</li>
+        <li><strong>Watched and tested.</strong> A data feeds panel flags a feed as stale or failing. CI runs every service&#x27;s tests, integration tests on real PostgreSQL and an end-to-end test of the whole Docker stack.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Stack</h2>
-      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>Leaflet</li><li>Recharts</li><li>Vitest</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
+      <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>XGBoost</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>Leaflet</li><li>Recharts</li><li>Vitest</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
     </section>
 
     <nav class="pager" aria-label="More projects">
