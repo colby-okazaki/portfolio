@@ -89,20 +89,25 @@
   .card:hover::before { opacity: 1; }
   .card + .card { margin-top: 12px; }
 
-  .job { display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
-  .logo { width: 48px; height: 48px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
-  .logo img { width: 34px; height: 34px; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
-  .job h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
-  .job .org { font-size: 14px; color: var(--soft); margin-top: 1px; }
-  .job .org a { border-bottom: 1px solid var(--line-2); } .job .org a:hover { color: var(--accent); border-color: var(--accent); }
+  /* Experience: a timeline, one dot per role; the current one glows */
+  .tl { list-style: none; }
+  .tl > li { position: relative; padding: 0 0 44px 34px; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .tl > li:not(:last-child)::before { content: ""; position: absolute; left: 5px; top: 20px; bottom: 2px; width: 1px; background: linear-gradient(var(--line-2), var(--line)); }
+  .tl .dot { position: absolute; left: 0; top: 7px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg); }
+  .tl .now .dot { border-color: var(--accent); background: var(--accent); animation: glow 2.8s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 3px var(--accent-dim), 0 0 10px rgba(165,180,252,.35); } 50% { box-shadow: 0 0 0 6px rgba(165,180,252,.06), 0 0 18px rgba(165,180,252,.6); } }
+  .tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .tl h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
   .when { font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
-  .job .points { margin-top: 12px; list-style: none; display: grid; gap: 7px; }
+  .tl .org { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; margin-top: 3px; font-size: 14px; color: var(--soft); }
+  .tl .org img { width: 18px; height: 18px; padding: 2px; border-radius: 5px; background: #fff; margin-right: 2px; }
+  .tl .org a { border-bottom: 1px solid var(--line-2); } .tl .org a:hover { color: var(--accent); border-color: var(--accent); }
+  .honor { margin-left: 6px; padding: 2px 8px; border-radius: 6px; font: 11.5px var(--mono); color: var(--accent); background: var(--accent-dim); }
+  .tl .points { margin-top: 14px; list-style: none; display: grid; gap: 7px; }
   .points li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--soft); }
   .points li::before { content: "→"; position: absolute; left: 0; font: 12px/1.9 var(--mono); color: var(--faint); }
-
-  .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips li { list-style: none; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 6px; font: 11.5px var(--mono); color: var(--soft); background: var(--panel-2); }
+  .tl-stack { margin-top: 14px; font: 11.5px/1.7 var(--mono); letter-spacing: .02em; color: var(--faint); }
 
   /* Projects: cards that stick and stack as you scroll; the covered ones shrink back and dim (--p, set in JS) */
   .deck { list-style: none; }
@@ -153,11 +158,10 @@
     .deck li { top: calc(56px + var(--i) * 10px); } .deck li + li { margin-top: 20px; } .deck .deck-end { height: 14vh; margin: 0; }
     .deck-card { min-height: 0; padding: 22px 20px; }
     .dc-foot { flex-direction: column-reverse; align-items: flex-start; gap: 14px; padding-top: 22px; } .dc-foot .big { align-items: flex-start; }
-    .job { grid-template-columns: 1fr; gap: 14px; }
-    .row { flex-wrap: wrap; row-gap: 4px; }
+    .tl-head { flex-direction: column; gap: 2px; } .tl > li { padding-left: 28px; } .honor { margin: 6px 0 0; }
     .tagline { font-size: 11px; letter-spacing: .12em; white-space: nowrap; } .tagline i { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .deck-card { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .deck-card { transform: none; } .tl .now .dot { animation: none; box-shadow: 0 0 0 3px var(--accent-dim); } }
 
 </style>
 </head>
@@ -214,20 +218,26 @@
     </section>
 
     <section id="experience">
-      <div class="label">Experience</div>
-      <article class="card job">
-        <div class="logo"><img src="images/blueprint-logo.png" alt="Blueprint logo"></div>
-        <div>
-          <div class="row"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
-          <p class="org"><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
+      <div class="label">Experience &amp; Education</div>
+      <ol class="tl">
+        <li class="now">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="tl-head"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
+          <p class="org"><img src="images/blueprint-logo.png" alt=""><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
           <ul class="points">
             <li>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures with 1,000+ active users.</li>
             <li>REST APIs in Node.js and Express for auth, role-based access, events and registration.</li>
             <li>PostgreSQL schemas with server-side accessibility checks for participant and event compatibility.</li>
           </ul>
-          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
-        </div>
-      </article>
+          <p class="tl-stack">React Native · Expo · TypeScript · Node.js · Express · PostgreSQL</p>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"></span>
+          <div class="tl-head"><h3>B.S. Computer Science</h3><span class="when">Expected Jun 2028</span></div>
+          <p class="org">UC Santa Cruz · Santa Cruz, CA <span class="honor">Dean’s Honors</span></p>
+          <p class="tl-stack">Data Structures &amp; Algorithms · Computer Systems Design · Assembly · Machine Learning</p>
+        </li>
+      </ol>
     </section>
 
     <section id="contact">
