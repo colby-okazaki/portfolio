@@ -104,9 +104,7 @@
   .tl .org img { width: 18px; height: 18px; padding: 2px; border-radius: 5px; background: #fff; margin-right: 2px; }
   .tl .org a { border-bottom: 1px solid var(--line-2); } .tl .org a:hover { color: var(--accent); border-color: var(--accent); }
   .honor { margin-left: 6px; padding: 2px 8px; border-radius: 6px; font: 11.5px var(--mono); color: var(--accent); background: var(--accent-dim); }
-  .tl .points { margin-top: 14px; list-style: none; display: grid; gap: 7px; }
-  .points li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--soft); }
-  .points li::before { content: "→"; position: absolute; left: 0; font: 12px/1.9 var(--mono); color: var(--faint); }
+  .tl-what { margin-top: 12px; font-size: 14.5px; color: var(--soft); }
   .tl-stack { margin-top: 14px; font: 11.5px/1.7 var(--mono); letter-spacing: .02em; color: var(--faint); }
 
   /* Projects: cards that stick and stack as you scroll; the covered ones shrink back and dim (--p, set in JS) */
@@ -224,11 +222,7 @@
           <span class="dot" aria-hidden="true"></span>
           <div class="tl-head"><h3>Software Developer</h3><span class="when">Oct 2026 – now</span></div>
           <p class="org"><img src="images/blueprint-logo.png" alt=""><a href="https://ucscblueprint.framer.ai/" target="_blank" rel="noopener">Blueprint</a> · Santa Cruz, CA</p>
-          <ul class="points">
-            <li>Building Trailmate, a cross-platform iOS and Android app for Shared Adventures with 1,000+ active users.</li>
-            <li>REST APIs in Node.js and Express for auth, role-based access, events and registration.</li>
-            <li>PostgreSQL schemas with server-side accessibility checks for participant and event compatibility.</li>
-          </ul>
+          <p class="tl-what">Developing Full Stack Solutions for <span style="white-space:nowrap">Non-Profits</span></p>
           <p class="tl-stack">React Native · Expo · TypeScript · Node.js · Express · PostgreSQL</p>
         </li>
         <li>
