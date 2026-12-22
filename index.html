@@ -73,11 +73,11 @@
   .jump a:hover .rt { transform: translateX(2px); }
 
   /* Contact: one row each for email and LinkedIn */
-  .reach { list-style: none; border-bottom: 1px solid var(--line); }
-  .reach a { display: grid; grid-template-columns: 130px 1fr auto; align-items: center; gap: 16px; padding: 18px 4px; border-top: 1px solid var(--line); }
+  .reach { list-style: none; max-width: 760px; border-bottom: 1px solid var(--line); }
+  .reach a { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 16px; padding: 22px 4px; border-top: 1px solid var(--line); }
   .reach .k { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); transition: color .15s; }
   .reach .k svg { width: 15px; height: 15px; }
-  .reach .v { font-size: 16px; color: var(--ink); transition: color .15s; overflow-wrap: anywhere; }
+  .reach .v { font: 400 clamp(16px, 1.9vw, 20px) var(--mono); letter-spacing: -.02em; color: var(--ink); transition: color .15s; overflow-wrap: anywhere; }
   .reach .arr { color: var(--faint); transition: transform .2s, color .15s; }
   .reach a:hover .k, .reach a:hover .v, .reach a:hover .arr { color: var(--accent); }
   .reach a:hover .arr { transform: translate(3px, -3px); }
@@ -176,7 +176,6 @@
     .dc-foot .big b { font-size: 52px; }
     .intro span:first-child { font-size: 30px; } .intro span:last-child { font-size: 17px; max-width: 62ch; }
     .tl h3 { font-size: 19px; } .tl .org, .tl-what { font-size: 15.5px; } .when, .tl-stack { font-size: 12.5px; }
-    .reach .v { font-size: 17px; }
   }
 
   @media (max-width: 560px) {
@@ -210,6 +209,7 @@
         <a href="#projects">Projects <span class="dn">↓</span></a>
         <a href="#experience">Experience <span class="dn">↓</span></a>
         <a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub <span class="up">↗</span></a>
+        <a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn <span class="up">↗</span></a>
         <a href="resume.html">Resume <span class="rt">→</span></a>
       </nav>
     </section>
@@ -275,7 +275,7 @@
 
   <footer class="fade">
     <div class="base">
-      <span>© 2026 Colby Okazaki · Santa Cruz, CA</span>
+      <span>© 2026 Colby Okazaki</span>
       <nav><a href="https://github.com/colby-okazaki" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/colby-okazaki/" target="_blank" rel="noopener">LinkedIn</a><a href="#top" onclick="scrollTo(0,0);return false">Top ↑</a></nav>
     </div>
   </footer>
