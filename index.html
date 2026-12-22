@@ -108,6 +108,13 @@
   .tl-what { margin-top: 12px; font-size: 14.5px; color: var(--soft); }
   .tl-stack { margin-top: 14px; font: 11.5px/1.7 var(--mono); letter-spacing: .02em; color: var(--faint); }
 
+  /* Experience reveal: each line of an entry fades up in order, once, when the entries come into view.
+     The script adds .reveal (and the --d delays), so nothing is hidden without JavaScript. */
+  #experience { --rv-e: cubic-bezier(.2,.7,.2,1); }
+  .reveal .tl > li > :not(.tl-head), .reveal .tl-head > * { opacity: 0; transform: translateY(12px);
+    transition: opacity .7s var(--rv-e), transform .7s var(--rv-e); transition-delay: calc(var(--d, 0) * 1ms); }
+  .reveal.in .tl > li > :not(.tl-head), .reveal.in .tl-head > * { opacity: 1; transform: none; }
+
   /* Projects: folder cards that stick and stack as you scroll. Each card's number sits on a tab, and the tabs
      step across so they stay visible side by side; covered cards dim (--p, set in JS) */
   .deck { list-style: none; }
@@ -310,6 +317,16 @@
     const r = c.getBoundingClientRect();
     c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`);
   }));
+
+  // Experience reveal: plays once when the entries pass the lower third of the screen.
+  const exp = document.getElementById("experience");
+  if (!reduce && "IntersectionObserver" in window) {
+    exp.classList.add("reveal");
+    exp.querySelectorAll(".tl > li").forEach((li, i) =>
+      li.querySelectorAll(".tl-head > *, :scope > :not(.tl-head)").forEach((el, k) => el.style.setProperty("--d", i * 600 + k * 130)));
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { exp.classList.add("in"); seen.disconnect(); } }, { rootMargin: "0px 0px -35% 0px" });
+    seen.observe(exp.querySelector(".tl"));
+  }
 
   // Stacking project cards: --p goes 0 to 1 as the next card slides over this one.
   const deck = [...document.querySelectorAll(".deck-card")];
