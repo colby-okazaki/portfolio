@@ -28,6 +28,7 @@
     --ink: #ededee; --soft: #8a8f98; --faint: #767b84; --line: #1f2126; --line-2: #2a2d33;
     --accent: #a5b4fc; --accent-dim: rgba(165,180,252,.12);
     --mono: "Geist Mono", ui-monospace, monospace;
+    --page: 1080px; --gut: clamp(24px, 4vw, 56px);   /* content width and side margins */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -51,7 +52,7 @@
   .tagline i { width: 28px; height: 1px; background: var(--line-2); }
 
   /* ---------- Sections ---------- */
-  main { max-width: 680px; margin: 0 auto; padding: 40px 24px 0; }
+  main { max-width: calc(var(--page) + 2 * var(--gut)); margin: 0 auto; padding: 40px var(--gut) 0; }
   section { margin-top: 96px; }
   section:first-child { margin-top: 0; }
   .label { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
@@ -107,19 +108,26 @@
   .tl-what { margin-top: 12px; font-size: 14.5px; color: var(--soft); }
   .tl-stack { margin-top: 14px; font: 11.5px/1.7 var(--mono); letter-spacing: .02em; color: var(--faint); }
 
-  /* Projects: cards that stick and stack as you scroll; the covered ones shrink back and dim (--p, set in JS) */
+  /* Projects: folder cards that stick and stack as you scroll. Each card's number sits on a tab, and the tabs
+     step across so they stay visible side by side; covered cards dim (--p, set in JS) */
   .deck { list-style: none; }
-  .deck li { position: sticky; top: calc(72px + var(--i) * 14px); }
+  .deck { --tab-w: 104px; --tab-h: 34px; }
+  .deck li { position: sticky; top: calc(72px + var(--i) * 10px); padding-top: var(--tab-h); }
   .deck li + li { margin-top: 28px; }
   .deck .deck-end { position: static; height: 22vh; margin: 0; }   /* lets the full stack hold for a moment before it scrolls away */
   .deck-card { display: flex; flex-direction: column; min-height: 272px; padding: 26px 28px; border-color: var(--line-2); background: var(--panel);
-    transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * .06)); filter: brightness(calc(1 - var(--p, 0) * .45));
+    overflow: visible; filter: brightness(calc(1 - var(--p, 0) * .45));
     box-shadow: 0 -18px 40px -24px rgba(0,0,0,.9); transition: border-color .2s; }
-  .deck-card:hover { border-color: #353943; }
-  .dc-top { display: flex; justify-content: space-between; align-items: center; font: 12px var(--mono); color: var(--faint); }
+  .deck li:first-child .deck-card { border-top-left-radius: 0; }
+  .deck-card::before { border-radius: inherit; }
+  .deck-card:hover, .deck-card:hover .dc-top { border-color: #353943; }
+  .dc-top { position: absolute; bottom: calc(100% - 1px); left: calc(var(--i) * (var(--tab-w) + 8px) - 1px); width: var(--tab-w); height: calc(var(--tab-h) + 1px);
+    display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 10px 10px 0 0;
+    background: var(--panel); font: 12px var(--mono); color: var(--faint); transition: border-color .2s, color .15s; }
+  .deck-card:hover .dc-top { color: var(--accent); }
   .dc-top .wip { display: inline-flex; align-items: center; gap: 7px; color: #d6b26a; }
   .dc-top .wip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
-  .deck-card h3 { margin-top: 20px; display: flex; align-items: center; gap: 10px; font-size: clamp(19px, 2.6vw, 22px); font-weight: 500; letter-spacing: -.015em; }
+  .deck-card h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: clamp(19px, 2.6vw, 22px); font-weight: 500; letter-spacing: -.015em; }
   .deck-card .arr { font: 14px var(--mono); color: var(--faint); transition: transform .2s, color .15s; }
   .deck-card .d { margin-top: 8px; font-size: 14.5px; color: var(--soft); max-width: 50ch; }
   .dc-foot { margin-top: auto; padding-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
@@ -130,7 +138,7 @@
   .deck-card:hover .arr { transform: translate(3px, -3px); }
 
   /* ---------- Footer ---------- */
-  footer { max-width: 680px; margin: 72px auto 0; padding: 0 24px 40px; }
+  footer { max-width: calc(var(--page) + 2 * var(--gut)); margin: 72px auto 0; padding: 0 var(--gut) 40px; }
   .base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--faint); }
   .base nav { display: flex; gap: 18px; }
   .base a:hover { color: var(--ink); }
@@ -150,16 +158,31 @@
     -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 90%); }
   .drawing #bg { opacity: 0; }
 
+  /* Wide screens: roomier cards to fill the wider page */
+  @media (min-width: 900px) {
+    .deck { --tab-w: 120px; --tab-h: 38px; }
+    .deck li { top: calc(80px + var(--i) * 12px); } .deck li + li { margin-top: 36px; }
+    .deck-card { min-height: 300px; padding: 34px 40px; border-radius: 18px; }
+    .deck-card h3 { font-size: 28px; }
+    .deck-card .d { font-size: 16px; max-width: 62ch; }
+    .dc-foot .stack { font-size: 12.5px; }
+    .dc-foot .big b { font-size: 52px; }
+    .intro span:first-child { font-size: 30px; } .intro span:last-child { font-size: 17px; max-width: 62ch; }
+    .tl h3 { font-size: 19px; } .tl .org, .tl-what { font-size: 15.5px; } .when, .tl-stack { font-size: 12.5px; }
+    .reach .v { font-size: 17px; }
+  }
+
   @media (max-width: 560px) {
     .reach a { grid-template-columns: 104px 1fr auto; gap: 10px; } .reach .v { font-size: 14.5px; }
     .card { padding: 18px; }
-    .deck li { top: calc(56px + var(--i) * 10px); } .deck li + li { margin-top: 20px; } .deck .deck-end { height: 14vh; margin: 0; }
+    .deck { --tab-w: 72px; --tab-h: 30px; } .dc-top { font-size: 11px; }
+    .deck li { top: calc(56px + var(--i) * 8px); } .deck li + li { margin-top: 20px; } .deck .deck-end { height: 14vh; margin: 0; }
     .deck-card { min-height: 0; padding: 22px 20px; }
     .dc-foot { flex-direction: column-reverse; align-items: flex-start; gap: 14px; padding-top: 22px; } .dc-foot .big { align-items: flex-start; }
     .tl-head { flex-direction: column; gap: 2px; } .tl > li { padding-left: 28px; } .honor { margin: 6px 0 0; }
     .tagline { font-size: 11px; letter-spacing: .12em; white-space: nowrap; } .tagline i { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .deck-card { transform: none; } .tl .now .dot { animation: none; box-shadow: 0 0 0 3px var(--accent-dim); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .tl .now .dot { animation: none; box-shadow: 0 0 0 3px var(--accent-dim); } }
 
 </style>
 </head>
