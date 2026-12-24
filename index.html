@@ -135,9 +135,7 @@
   .deck-card .d { margin-top: 8px; font-size: 14.5px; color: var(--soft); max-width: 50ch; }
   .dc-foot { margin-top: auto; padding-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
   .dc-foot .stack { font: 11.5px/1.7 var(--mono); letter-spacing: .02em; color: var(--faint); }
-  .dc-foot .big { display: flex; flex-direction: column; align-items: flex-end; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
-  .dc-foot .big b { font: 400 clamp(30px, 4.4vw, 40px)/1 var(--mono); letter-spacing: -.04em; text-transform: none; color: var(--ink); margin-bottom: 6px; transition: color .15s; }
-  .deck-card:hover .arr, .deck-card:hover .big b { color: var(--accent); }
+  .deck-card:hover .arr { color: var(--accent); }
   .deck-card:hover .arr { transform: translate(3px, -3px); }
   .dc-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
   .dc-shot { margin: 0 0 22px; aspect-ratio: 16 / 10; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #0c0d10; }
@@ -176,7 +174,6 @@
     .dc-shot { grid-column: 2; grid-row: 1; margin: 0; }
     .deck-card .d { font-size: 16px; max-width: 62ch; }
     .dc-foot .stack { font-size: 12.5px; }
-    .dc-foot .big b { font-size: 44px; }
     .intro span:first-child { font-size: 30px; } .intro span:last-child { font-size: 17px; max-width: 62ch; }
     .tl h3 { font-size: 19px; } .tl .org, .tl-what { font-size: 15.5px; } .when, .tl-stack { font-size: 12.5px; }
   }
@@ -187,7 +184,7 @@
     .deck { --tab-w: 72px; --tab-h: 30px; } .dc-top { font-size: 11px; }
     .deck li { top: calc(56px + var(--i) * 8px); } .deck li + li { margin-top: 20px; } .deck .deck-end { height: 14vh; margin: 0; }
     .deck-card { min-height: 0; padding: 22px 20px; }
-    .dc-foot { flex-direction: column-reverse; align-items: flex-start; gap: 14px; padding-top: 22px; } .dc-foot .big { align-items: flex-start; }
+    .dc-foot { padding-top: 22px; }
     .tl-head { flex-direction: column; gap: 2px; } .tl > li { padding-left: 28px; } .honor { margin: 6px 0 0; }
     .tagline { font-size: 11px; letter-spacing: .12em; white-space: nowrap; } .tagline i { display: none; }
   }
@@ -226,7 +223,7 @@
           <div class="dc-body">
           <h3>Cloud Image Processing Pipeline <span class="arr">↗</span></h3>
           <p class="d">Batch image processing on AWS S3 and SQS. OpenCV workers scale out, and 205 crashes lost no results.</p>
-          <div class="dc-foot"><span class="stack">Python · FastAPI · AWS · OpenCV · PostgreSQL · Docker</span><span class="big"><b>3,268</b>images / min</span></div>
+          <div class="dc-foot"><span class="stack">Python · FastAPI · AWS · OpenCV · PostgreSQL · Docker</span></div>
           </div>
         </a></li>
         <li style="--i:1"><a class="card deck-card" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">
@@ -235,7 +232,7 @@
           <div class="dc-body">
           <h3>Traffic Flow Forecasting Platform <span class="arr">↗</span></h3>
           <p class="d">Live speed and congestion forecasts for every LA freeway, on a map you can move forward and back in time.</p>
-          <div class="dc-foot"><span class="stack">TypeScript · Express · FastAPI · XGBoost · Redis · React</span><span class="big"><b>~1,800</b>freeway stations</span></div>
+          <div class="dc-foot"><span class="stack">TypeScript · Express · FastAPI · XGBoost · Redis · React</span></div>
           </div>
         </a></li>
         <li style="--i:2"><a class="card deck-card" href="https://github.com/colby-okazaki/fault-tolerant-job-queue" target="_blank" rel="noopener">
@@ -244,7 +241,7 @@
           <div class="dc-body">
           <h3>Fault-Tolerant Job Queue <span class="arr">↗</span></h3>
           <p class="d">Background jobs on Redis Streams with retries, a dead-letter queue and crash recovery, chaos-tested on 50,000 jobs.</p>
-          <div class="dc-foot"><span class="stack">TypeScript · Node.js · Redis Streams · PostgreSQL · Prometheus · Grafana</span><span class="big"><b>0</b>jobs lost</span></div>
+          <div class="dc-foot"><span class="stack">TypeScript · Node.js · Redis Streams · PostgreSQL · Prometheus · Grafana</span></div>
           </div>
         </a></li>
         <li style="--i:3"><a class="card deck-card" href="https://github.com/colby-okazaki/collab-whiteboard" target="_blank" rel="noopener">
@@ -253,7 +250,7 @@
           <div class="dc-body">
           <h3>Collaborative Whiteboard <span class="arr">↗</span></h3>
           <p class="d">Draw with other people on one canvas, live, with 347 tests running in CI before every deploy.</p>
-          <div class="dc-foot"><span class="stack">React · Konva.js · Socket.io · PostgreSQL · Jest</span><span class="big"><b>~45</b>ms sync</span></div>
+          <div class="dc-foot"><span class="stack">React · Konva.js · Socket.io · PostgreSQL · Jest</span></div>
           </div>
         </a></li>
         <li class="deck-end" aria-hidden="true"></li>
