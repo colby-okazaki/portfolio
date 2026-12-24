@@ -82,12 +82,9 @@
   .reach a:hover .k, .reach a:hover .v, .reach a:hover .arr { color: var(--accent); }
   .reach a:hover .arr { transform: translate(3px, -3px); }
 
-  /* Cards: a soft spotlight follows the pointer (set by --x / --y) */
+  /* Cards */
   .card { position: relative; display: block; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; transition: border-color .2s, transform .2s; }
-  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
-    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 0%), rgba(165,180,252,.09), transparent 60%); }
   .card:hover { border-color: var(--line-2); }
-  .card:hover::before { opacity: 1; }
   .card + .card { margin-top: 12px; }
 
   /* Experience: a timeline, one dot per role; the current one glows */
@@ -126,7 +123,6 @@
     overflow: visible; filter: brightness(calc(1 - var(--p, 0) * .45));
     box-shadow: 0 -18px 40px -24px rgba(0,0,0,.9); transition: border-color .2s; }
   .deck li:first-child .deck-card { border-top-left-radius: 0; }
-  .deck-card::before { border-radius: inherit; }
   .deck-card:hover, .deck-card:hover .dc-top { border-color: #353943; }
   .dc-top { position: absolute; bottom: calc(100% - 1px); left: calc(var(--i) * (var(--tab-w) + 8px) - 1px); width: var(--tab-w); height: calc(var(--tab-h) + 1px);
     display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 10px 10px 0 0;
@@ -143,6 +139,10 @@
   .dc-foot .big b { font: 400 clamp(30px, 4.4vw, 40px)/1 var(--mono); letter-spacing: -.04em; text-transform: none; color: var(--ink); margin-bottom: 6px; transition: color .15s; }
   .deck-card:hover .arr, .deck-card:hover .big b { color: var(--accent); }
   .deck-card:hover .arr { transform: translate(3px, -3px); }
+  .dc-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .dc-shot { margin: 0 0 22px; aspect-ratio: 16 / 10; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #0c0d10; }
+  .dc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: .9; filter: saturate(.92); transition: opacity .25s, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .deck-card:hover .dc-shot img { opacity: 1; transform: scale(1.015); }
 
   /* ---------- Footer ---------- */
   footer { max-width: calc(var(--page) + 2 * var(--gut)); margin: 72px auto 0; padding: 0 var(--gut) 40px; }
@@ -171,9 +171,12 @@
     .deck li { top: calc(80px + var(--i) * 12px); } .deck li + li { margin-top: 36px; }
     .deck-card { min-height: 300px; padding: 34px 40px; border-radius: 18px; }
     .deck-card h3 { font-size: 28px; }
+    .deck-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: 40px; align-items: center; }
+    .deck-card .dc-body { align-self: stretch; }
+    .dc-shot { grid-column: 2; grid-row: 1; margin: 0; }
     .deck-card .d { font-size: 16px; max-width: 62ch; }
     .dc-foot .stack { font-size: 12.5px; }
-    .dc-foot .big b { font-size: 52px; }
+    .dc-foot .big b { font-size: 44px; }
     .intro span:first-child { font-size: 30px; } .intro span:last-child { font-size: 17px; max-width: 62ch; }
     .tl h3 { font-size: 19px; } .tl .org, .tl-what { font-size: 15.5px; } .when, .tl-stack { font-size: 12.5px; }
   }
@@ -219,27 +222,39 @@
       <ol class="deck">
         <li style="--i:0"><a class="card deck-card" href="https://github.com/colby-okazaki/cloud-image-processing-pipeline" target="_blank" rel="noopener">
           <div class="dc-top"><span class="n">01 / 04</span></div>
+          <figure class="dc-shot"><img src="images/shot-pipeline.webp" width="754" height="471" alt="The pipeline web app after a batch: 12 of 12 images processed, each job done on its first attempt" loading="lazy" decoding="async"></figure>
+          <div class="dc-body">
           <h3>Cloud Image Processing Pipeline <span class="arr">↗</span></h3>
           <p class="d">Batch image processing on AWS S3 and SQS. OpenCV workers scale out, and 205 crashes lost no results.</p>
           <div class="dc-foot"><span class="stack">Python · FastAPI · AWS · OpenCV · PostgreSQL · Docker</span><span class="big"><b>3,268</b>images / min</span></div>
+          </div>
         </a></li>
         <li style="--i:1"><a class="card deck-card" href="https://github.com/colby-okazaki/traffic-flow-forecasting" target="_blank" rel="noopener">
           <div class="dc-top"><span class="n">02 / 04</span></div>
+          <figure class="dc-shot"><img src="images/shot-traffic.webp" width="1200" height="750" alt="The traffic dashboard: a detector page for the 405 southbound at Sunset with current speed, a six-hour forecast and the freeway map" loading="lazy" decoding="async"></figure>
+          <div class="dc-body">
           <h3>Traffic Flow Forecasting Platform <span class="arr">↗</span></h3>
           <p class="d">Live speed and congestion forecasts for every LA freeway, on a map you can move forward and back in time.</p>
           <div class="dc-foot"><span class="stack">TypeScript · Express · FastAPI · XGBoost · Redis · React</span><span class="big"><b>~1,800</b>freeway stations</span></div>
+          </div>
         </a></li>
         <li style="--i:2"><a class="card deck-card" href="https://github.com/colby-okazaki/fault-tolerant-job-queue" target="_blank" rel="noopener">
           <div class="dc-top"><span class="n">03 / 04</span></div>
+          <figure class="dc-shot"><img src="images/shot-jobqueue.webp" width="1200" height="750" alt="Grafana dashboard during a load test and chaos run: throughput, success rate, queue depth, latency and crash recovery" loading="lazy" decoding="async"></figure>
+          <div class="dc-body">
           <h3>Fault-Tolerant Job Queue <span class="arr">↗</span></h3>
           <p class="d">Background jobs on Redis Streams with retries, a dead-letter queue and crash recovery, chaos-tested on 50,000 jobs.</p>
           <div class="dc-foot"><span class="stack">TypeScript · Node.js · Redis Streams · PostgreSQL · Prometheus · Grafana</span><span class="big"><b>0</b>jobs lost</span></div>
+          </div>
         </a></li>
         <li style="--i:3"><a class="card deck-card" href="https://github.com/colby-okazaki/collab-whiteboard" target="_blank" rel="noopener">
           <div class="dc-top"><span class="n">04 / 04</span></div>
+          <figure class="dc-shot"><img src="images/shot-whiteboard.webp" width="1200" height="750" alt="The live whiteboard with a sketch of two browsers syncing through the Socket.io server" loading="lazy" decoding="async"></figure>
+          <div class="dc-body">
           <h3>Collaborative Whiteboard <span class="arr">↗</span></h3>
           <p class="d">Draw with other people on one canvas, live, with 347 tests running in CI before every deploy.</p>
           <div class="dc-foot"><span class="stack">React · Konva.js · Socket.io · PostgreSQL · Jest</span><span class="big"><b>~45</b>ms sync</span></div>
+          </div>
         </a></li>
         <li class="deck-end" aria-hidden="true"></li>
       </ol>
@@ -311,12 +326,6 @@
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(e => addEventListener(e, ev => {
     if (document.documentElement.classList.contains("drawing")) finish();
   }, { passive: true }));
-
-  // Card spotlight follows the pointer.
-  document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`);
-  }));
 
   // Experience reveal: plays once when the entries pass the lower third of the screen.
   const exp = document.getElementById("experience");
